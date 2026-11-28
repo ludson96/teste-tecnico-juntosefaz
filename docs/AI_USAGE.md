@@ -6,3 +6,5 @@ Este documento registra a utilização de assistentes e ferramentas de IA durant
 |---|---|---|---|---|
 | 28/11/2026 | Antigravity (Google DeepMind) | Fase 1 — Planejamento | Estruturação do plano de implementação, desenho da arquitetura monorepo e criação dos documentos AIDC | Validação dos requisitos do desafio, ajuste da modelagem Prisma e definição das regras de negócio |
 | 28/11/2026 | Antigravity (Google DeepMind) | Fase 1 — Planejamento | Atualização da versão do frontend para Next.js 16 nos documentos do AIDC e ADR-005 | Definição da stack frontend moderna com Next.js 16 |
+| 28/11/2026 | Antigravity (Google DeepMind) | Fase 1 — Planejamento | Diagnóstico da estrutura existente e adequação das diretrizes para Clean Architecture e DDD Pragmático (ADR-006) | Validação das regras de dependência estritas e isolamento do domínio |
+| 28/11/2026 | Antigravity (Google DeepMind) | Fase 1 — Estruturação | Conclusão da TASK-02: Configuração do Monorepo, pnpm workspaces, apps/api, apps/web (Next.js 16) e packages/shared | Validação da estrutura de monorepo e instalação do gerenciador de pacotes |

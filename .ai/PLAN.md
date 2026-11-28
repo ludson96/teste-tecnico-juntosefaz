@@ -5,7 +5,7 @@ Status possíveis: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`
 | ID | Descrição | Objetivo | Dependências | Status |
 |---|---|---|---|---|
 | TASK-01 | Setup AIDC e Documentação Inicial | Criar arquivos de governança para continuidade entre agentes | Nenhuma | COMPLETED |
-| TASK-02 | Configuração do Monorepo e Workspace | Inicializar pnpm workspace, `apps/web`, `apps/api` e `packages/shared` | TASK-01 | PENDING |
+| TASK-02 | Configuração do Monorepo e Workspace | Inicializar pnpm workspace, `apps/web`, `apps/api` e `packages/shared` | TASK-01 | COMPLETED |
 | TASK-03 | Configuração Docker e Prisma | Criar docker-compose.yml, schema.prisma e scripts de seed/migration | TASK-02 | PENDING |
 | TASK-04 | Backend: Módulos de Auth e Usuários | Autenticação JWT, hash de senha e guardas de role (CUSTOMER, ADMIN) | TASK-03 | PENDING |
 | TASK-05 | Backend: Catálogo (Produtos & Categorias) | CRUD de produtos e categorias com endpoints públicos e administrativos | TASK-04 | PENDING |

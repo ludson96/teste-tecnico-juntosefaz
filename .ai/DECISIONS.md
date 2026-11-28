@@ -15,6 +15,15 @@
 - **Decisão**: Padronizar o frontend em Next.js 16.
 - **Consequências**: Aproveitamento das APIs e otimizações mais modernas do ecossistema React/Next.js.
 
+## ADR-006: Adoção de Monólito Modular com Clean Architecture e DDD Pragmático
+- **Contexto**: Necessidade de organizar o backend de forma altamente manutenível, testável e escalável, sem incorrer em sobrecarga desnecessária ou microserviços prematuros.
+- **Decisão**: 
+  - Estruturar o backend por módulos de domínio (`users`, `products`, `categories`, `cart`, `orders`, `payments`, `downloads`).
+  - Separar camadas em `domain` (regras puras, interfaces), `application` (use cases), `infrastructure` (Prisma, adapters externos) e `presentation` (NestJS controllers/DTOs).
+  - Aplicar pragmatismo: módulos simples não são obrigados a ter camadas vazias ou artificiais.
+  - O domínio não depende de NestJS ou Prisma.
+- **Consequências**: Testes unitários limpos com repositórios em memória, facilidade de substituição do gateway de pagamentos e isolamento estrito de regras de negócio.
+
 ## ADR-003: Representação de Valores Monetários em Centavos Inteiros
 - **Contexto**: Operações com ponto flutuante em JavaScript causam imprecisões de arredondamento.
 - **Decisão**: Todos os preços e totais no banco e nas camadas de domínio serão representados como inteiros em centavos (ex: R$ 49,90 = 4990).

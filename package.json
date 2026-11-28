@@ -1,0 +1,23 @@
+{
+  "name": "digitalhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DigitalHub — E-commerce Full Stack de Produtos Digitais",
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint"
+  },
+  "keywords": [
+    "digitalhub",
+    "ecommerce",
+    "digital-products",
+    "nextjs16",
+    "nestjs",
+    "prisma",
+    "clean-architecture"
+  ],
+  "author": "",
+  "license": "MIT"
+}

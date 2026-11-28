@@ -10,10 +10,11 @@ O **DigitalHub** é uma plataforma de e-commerce Full Stack para comercializaç�
 ## 2. Padrão AI Development Continuity (AIDC)
 Todos os agentes (Gemini, Claude, ChatGPT, Codex, Copilot, Cursor, etc.) operam sob o padrão AIDC:
 1. **Independência de Histórico de Chat**: O contexto reside nos documentos versionados, não na janela de conversa da ferramenta.
-2. **Respeito à Arquitetura**: Manter rigorosamente o padrão Monólito Modular, Clean Architecture e organização de domínios.
-3. **Qualidade Verificada**: Não marcar tarefas como concluídas sem verificação real (compilação, tipos, testes).
-4. **Preservação de Trabalho**: Não sobrescrever ou deletar arquivos sem análise prévia.
-5. **Atualização Contínua**: Cada tarefa concluída exige atualização dos arquivos em `.ai/`.
+2. **Respeito à Arquitetura**: Manter rigorosamente o padrão Monólito Modular, Clean Architecture e Domain-Driven Design (DDD) pragmático.
+3. **Isolamento do Domínio**: Camadas de domínio não devem possuir dependência de frameworks (NestJS, Prisma, HTTP).
+4. **Qualidade Verificada**: Não marcar tarefas como concluídas sem verificação real (compilação, tipos, testes).
+5. **Preservação de Trabalho**: Não sobrescrever ou deletar arquivos sem análise prévia.
+6. **Atualização Contínua**: Cada tarefa concluída exige atualização dos arquivos em `.ai/`.
 
 ## 3. Estrutura de Documentação
 - `docs/PROJECT.md`: Visão do produto, requisitos e regras de negócio.

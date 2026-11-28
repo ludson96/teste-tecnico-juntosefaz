@@ -1,23 +1,21 @@
 # Próxima Tarefa Prioritária — DigitalHub
 
 ## Identificador da Tarefa
-**TASK-02: Configuração do Monorepo e Workspace**
+**TASK-03: Configuração do Prisma ORM e Modelagem do Banco de Dados**
 
 ## Objetivo
-Configurar a estrutura raiz do repositório utilizando `pnpm workspaces`, inicializando as pastas dos projetos `apps/web` (Next.js), `apps/api` (NestJS) e `packages/shared`, com scripts orquestrados na raiz.
+Criar o schema Prisma (`prisma/schema.prisma`) contemplando todas as entidades do domínio (`User`, `Category`, `Product`, `Cart`, `CartItem`, `Order`, `OrderItem`, `Payment`, `PaymentEvent`, `DigitalProductAccess`) com valores inteiros em centavos, integridade referencial, e scripts de migração/seed.
 
 ## Arquivos e Módulos Envolvidos
-- `package.json` (raiz)
-- `pnpm-workspace.yaml`
-- `apps/web/package.json`
-- `apps/api/package.json`
-- `packages/shared/package.json`
-- `.gitignore`
+- `prisma/schema.prisma`
+- `prisma/seed.ts`
+- `package.json` (raiz e scripts)
+- `.env`
 
 ## Pré-requisitos
-- Aprovação do plano de implementação e das diretrizes pelo desenvolvedor.
+- TASK-02 concluída (Monorepo estruturado).
 
 ## Critérios de Conclusão
-- Arquivo `pnpm-workspace.yaml` configurado.
-- Estruturas de pastas `apps/` e `packages/` criadas e reconhecidas pelo workspace.
-- Execução de `pnpm install` sem erros de dependência.
+- Arquivo `schema.prisma` modelado com relações, restrições e enums.
+- Script de seed inicial com usuário admin padrão e produtos digitais demonstrativos.
+- Compatibilidade validada com PostgreSQL 16.

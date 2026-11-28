@@ -6,9 +6,14 @@
 - [x] Estruturação completa do padrão AI Development Continuity (AIDC).
 - [x] Elaboração do Plano de Implementação detalhado.
 - [x] Criação de `AGENTS.md` e diretórios `docs/` e `.ai/`.
+- [x] Configuração da arquitetura Monólito Modular com Clean Architecture e DDD Pragmático (ADR-006).
+- [x] Criação da estrutura Monorepo com `pnpm-workspace.yaml`, raiz `package.json`, `.gitignore`, `.env.example`, `docker-compose.yml`.
+- [x] Configuração de `@digitalhub/shared` (com types e enums de domínio).
+- [x] Configuração de `@digitalhub/api` (NestJS modular com dependências mapeadas) e `@digitalhub/web` (Next.js 16).
+- [x] Instalação do `pnpm` (v12.23.0).
 
 ## Funcionalidades em Andamento
-- [ ] Aguardando aprovação do desenvolvedor para início da implementação do Monorepo (TASK-02).
+- [ ] TASK-03: Configuração do Prisma ORM e modelagem do banco de dados (schema.prisma).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
