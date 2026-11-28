@@ -1,28 +1,25 @@
 # Próxima Tarefa Prioritária — DigitalHub
 
 ## Identificador da Tarefa
-**TASK-06: Backend: Carrinho e Pedidos**
+**TASK-07: Backend: Módulo de Pagamentos (Payment Gateway & Webhook)**
 
 ## Objetivo
-Implementar os módulos de domínio `cart` e `orders` no backend NestJS:
-- **Domain**: Entidades `Cart`, `CartItem`, `Order`, `OrderItem` e contratos `CartRepository` e `OrderRepository`.
-- **Regras de Negócio**:
-  - Restrição de produtos digitais perpétuos: verificar se o usuário já possui acesso concedido (`DigitalProductAccess`) antes de adicionar ou fechar pedido.
-  - Imutabilidade e snapshot de preços: fixar nome e valor unitário em centavos no `OrderItem`.
-  - Recálculo total exclusivamente no backend baseado no banco de dados.
-- **Application**: Casos de uso `AddToCartUseCase`, `GetCartUseCase`, `RemoveCartItemUseCase`, `CreateOrderFromCartUseCase`, `GetOrderDetailsUseCase`, `ListUserOrdersUseCase`.
-- **Infrastructure**: Implementação com Prisma em transações atômicas (`$transaction`).
-- **Presentation**: `CartController` e `OrdersController` protegidos por autenticação JWT e documentados no Swagger.
+Implementar a camada de pagamentos em `apps/api/src/modules/payments`:
+- **Domain**: Entidade `Payment`, status de pagamento (`PaymentStatus`), eventos transacionais e a interface desacoplada `PaymentGateway`.
+- **Infrastructure**: Implementação de `JuntosSeFazPaymentAdapter` compatível com a API de testes do gateway e suporte a mock de ambiente seguro. Repositório `PrismaPaymentRepository`.
+- **Application**: Casos de uso `CreatePaymentUseCase`, `GetPaymentStatusUseCase` e `ProcessWebhookUseCase` (com atualização transacional de `Order`, marcação como `PAID` e concessão de acesso digital em `DigitalProductAccess`).
+- **Presentation**: `PaymentsController` e `WebhooksController` documentados no Swagger OpenAPI.
 
 ## Arquivos e Módulos Envolvidos
-- `apps/api/src/modules/cart/*`
+- `apps/api/src/modules/payments/*`
 - `apps/api/src/modules/orders/*`
 - `apps/api/src/app.module.ts`
 
 ## Pré-requisitos
-- TASK-05 concluída (Catálogo de produtos operante).
+- TASK-06 concluída (Criação de pedidos funcional).
 
 ## Critérios de Conclusão
-- Total calculado unicamente no backend e persistido em centavos.
-- Usuário impedido de comprar item que já comprou anteriormente.
-- Testes unitários com Vitest cobrindo regras de negócio do carrinho e snapshots do pedido.
+- Interface `PaymentGateway` isolada de frameworks no domínio.
+- Status do pagamento mapeado de forma idempotente sem regressão de status.
+- Concessão de acesso (`DigitalProductAccess`) exclusivamente após transação aprovada.
+- Testes unitários com Vitest validando casos de uso de pagamento e webhook.

@@ -14,14 +14,15 @@
 - [x] Configuração de valores monetários estritamente inteiros em centavos.
 - [x] Criação do script de seed completo (`prisma/seed.ts`).
 - [x] Backend: Módulo de Usuários e Autenticação (JWT, DTOs, Guards, Swagger).
-- [x] Backend: Módulo de Categorias (`domain/Category`, `CategoryRepository`, `PrismaCategoryRepository`, `CategoriesController`).
-- [x] Backend: Módulo de Catálogo de Produtos (`domain/Product`, `ProductRepository`, `PrismaProductRepository`, `ProductsService`, `ProductsController`).
-- [x] Implementação de busca textual, filtro por categorias e paginação no catálogo público (`GET /api/products`).
-- [x] Proteção das rotas de cadastro (`POST /api/products` e `POST /api/categories`) restritas a `ADMIN` via `RolesGuard`.
-- [x] 100% dos testes unitários passando no Vitest (9 testes automatizados cobrindo Auth, Usuários, Produtos e Categorias com repositórios em memória).
+- [x] Backend: Módulo de Categorias e Produtos com busca e paginação.
+- [x] Backend: Módulo de Carrinho (`Cart` e `CartItem`) com regra de quantidade única para produto digital perpétuo.
+- [x] Backend: Regra de negócio de prevenção de compra duplicada (`userAlreadyOwnsProduct`), impedindo adicionar ao carrinho ou finalizar pedido de itens aos quais o usuário já possua acesso concedido.
+- [x] Backend: Módulo de Pedidos (`Order` e `OrderItem`) com fixação de snapshot imutável de preço (`unitPrice`) em centavos e recálculo total seguro no backend.
+- [x] Esvaziamento atômico do carrinho após criação bem-sucedida do pedido.
+- [x] 100% dos testes unitários passando no Vitest (13 testes automatizados cobrindo Auth, Produtos, Categorias, Carrinho e Pedidos).
 
 ## Funcionalidades em Andamento
-- [ ] TASK-06: Backend: Carrinho e Pedidos (validação de regras de produtos digitais, prevenção de compras duplicadas e persistência transacional).
+- [ ] TASK-07: Backend: Módulo de Pagamentos (abstração PaymentGateway, adaptador JuntosSeFazAdapter, transições de status e webhooks idempotentes).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
