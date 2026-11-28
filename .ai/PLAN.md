@@ -1,0 +1,21 @@
+# Planejamento Geral do Projeto — DigitalHub
+
+Status possíveis: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`
+
+| ID | Descrição | Objetivo | Dependências | Status |
+|---|---|---|---|---|
+| TASK-01 | Setup AIDC e Documentação Inicial | Criar arquivos de governança para continuidade entre agentes | Nenhuma | COMPLETED |
+| TASK-02 | Configuração do Monorepo e Workspace | Inicializar pnpm workspace, `apps/web`, `apps/api` e `packages/shared` | TASK-01 | PENDING |
+| TASK-03 | Configuração Docker e Prisma | Criar docker-compose.yml, schema.prisma e scripts de seed/migration | TASK-02 | PENDING |
+| TASK-04 | Backend: Módulos de Auth e Usuários | Autenticação JWT, hash de senha e guardas de role (CUSTOMER, ADMIN) | TASK-03 | PENDING |
+| TASK-05 | Backend: Catálogo (Produtos & Categorias) | CRUD de produtos e categorias com endpoints públicos e administrativos | TASK-04 | PENDING |
+| TASK-06 | Backend: Carrinho e Pedidos | Lógica de regras digitais, cálculo em centavos e criação de pedidos | TASK-05 | PENDING |
+| TASK-07 | Backend: Integração de Pagamento | Interface PaymentGateway, JuntosSeFazAdapter e status de transação | TASK-06 | PENDING |
+| TASK-08 | Backend: Downloads e Proteção de Arquivos | Endpoint seguro de entrega de arquivos para pedidos aprovados | TASK-07 | PENDING |
+| TASK-09 | Frontend: Base e Design System | Setup Next.js 16, Tailwind CSS e componentes shadcn/ui | TASK-02 | PENDING |
+| TASK-10 | Frontend: Catálogo e Detalhes | Vitrine de produtos digitais, busca e filtros por categoria | TASK-09 | PENDING |
+| TASK-11 | Frontend: Carrinho e Checkout | Interface de checkout com feedback visual e acompanhamento de status | TASK-10, TASK-07 | PENDING |
+| TASK-12 | Frontend: Área do Cliente & Downloads | Histórico de compras e download de produtos adquiridos | TASK-11, TASK-08 | PENDING |
+| TASK-13 | Frontend: Painel Administrativo | Gestão de produtos, pedidos e visualização de transações | TASK-10, TASK-05 | PENDING |
+| TASK-14 | Testes Automatizados e Swagger | Testes unitários com Vitest, testes de integração e documentação Swagger | TASK-08, TASK-12 | PENDING |
+| TASK-15 | Finalização, Dockerfiles e README | Dockerfiles finais, README completo com 22 seções e revisão geral | Todas | PENDING |
