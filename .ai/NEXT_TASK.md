@@ -1,21 +1,27 @@
 # Próxima Tarefa Prioritária — DigitalHub
 
 ## Identificador da Tarefa
-**TASK-03: Configuração do Prisma ORM e Modelagem do Banco de Dados**
+**TASK-04: Implementação do Módulo de Auth e Usuários no Backend (NestJS)**
 
 ## Objetivo
-Criar o schema Prisma (`prisma/schema.prisma`) contemplando todas as entidades do domínio (`User`, `Category`, `Product`, `Cart`, `CartItem`, `Order`, `OrderItem`, `Payment`, `PaymentEvent`, `DigitalProductAccess`) com valores inteiros em centavos, integridade referencial, e scripts de migração/seed.
+Implementar a estrutura limpa de autenticação e gestão de usuários em `apps/api/src/modules/users` e `auth`, respeitando os círculos da Clean Architecture e DDD pragmático:
+- **Domain**: Entidade `User`, value objects e contrato `UserRepository`
+- **Application**: Casos de uso `RegisterUserUseCase`, `AuthenticateUserUseCase`, `GetUserProfileUseCase`
+- **Infrastructure**: Implementação `PrismaUserRepository`, estratégia JWT e hash seguro com bcrypt
+- **Presentation**: `AuthController`, DTOs validados via `class-validator` e documentação Swagger
 
 ## Arquivos e Módulos Envolvidos
-- `prisma/schema.prisma`
-- `prisma/seed.ts`
-- `package.json` (raiz e scripts)
-- `.env`
+- `apps/api/src/modules/users/domain/*`
+- `apps/api/src/modules/users/application/*`
+- `apps/api/src/modules/users/infrastructure/*`
+- `apps/api/src/modules/users/presentation/*`
+- `apps/api/src/modules/auth/*`
+- `apps/api/src/shared/*`
 
 ## Pré-requisitos
-- TASK-02 concluída (Monorepo estruturado).
+- TASK-03 concluída (Prisma schema e Prisma Client gerados).
 
 ## Critérios de Conclusão
-- Arquivo `schema.prisma` modelado com relações, restrições e enums.
-- Script de seed inicial com usuário admin padrão e produtos digitais demonstrativos.
-- Compatibilidade validada com PostgreSQL 16.
+- Casos de uso desacoplados de Prisma/NestJS com testes unitários usando In-Memory repository.
+- Endpoints `/api/auth/register` e `/api/auth/login` funcionais e documentados no Swagger.
+- Guardas de autorização JWT e roles (`CUSTOMER`, `ADMIN`).

@@ -10,10 +10,13 @@
 - [x] Criação da estrutura Monorepo com `pnpm-workspace.yaml`, raiz `package.json`, `.gitignore`, `.env.example`, `docker-compose.yml`.
 - [x] Configuração de `@digitalhub/shared` (com types e enums de domínio).
 - [x] Configuração de `@digitalhub/api` (NestJS modular com dependências mapeadas) e `@digitalhub/web` (Next.js 16).
-- [x] Instalação do `pnpm` (v12.23.0).
+- [x] Modelagem do banco de dados relacional em `prisma/schema.prisma` com todas as 10 entidades mapeadas (`User`, `Category`, `Product`, `Cart`, `CartItem`, `Order`, `OrderItem`, `Payment`, `PaymentEvent`, `DigitalProductAccess`).
+- [x] Configuração de valores monetários estritamente inteiros em centavos.
+- [x] Criação do script de seed completo (`prisma/seed.ts`) com usuário admin, cliente e produtos digitais demonstrativos.
+- [x] Validação e geração do Prisma Client executados com sucesso.
 
 ## Funcionalidades em Andamento
-- [ ] TASK-03: Configuração do Prisma ORM e modelagem do banco de dados (schema.prisma).
+- [ ] TASK-04: Implementação do Módulo de Auth e Usuários (Clean Architecture / DDD).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
