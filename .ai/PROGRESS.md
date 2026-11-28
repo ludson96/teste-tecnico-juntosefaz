@@ -13,13 +13,15 @@
 - [x] Modelagem do banco de dados relacional em `prisma/schema.prisma` com todas as 10 entidades mapeadas.
 - [x] Configuração de valores monetários estritamente inteiros em centavos.
 - [x] Criação do script de seed completo (`prisma/seed.ts`).
-- [x] Backend Core: Módulo de Usuários e Autenticação estruturado nos 4 círculos da Clean Architecture (`domain`, `application`, `infrastructure`, `presentation`).
-- [x] Implementação de `User` (entidade rica de domínio), `UserRepository` interface, `PrismaUserRepository`, `RegisterUserUseCase`, `AuthenticateUserUseCase`, `GetUserProfileUseCase`.
-- [x] Implementação de `AuthController` com Swagger OpenAPI, validação DTOs (`class-validator`), tokens JWT assinados e `RolesGuard` (`CUSTOMER` / `ADMIN`).
-- [x] Testes unitários com Vitest executados com sucesso (100% dos 4 testes de caso de uso passando com repositório em memória).
+- [x] Backend: Módulo de Usuários e Autenticação (JWT, DTOs, Guards, Swagger).
+- [x] Backend: Módulo de Categorias (`domain/Category`, `CategoryRepository`, `PrismaCategoryRepository`, `CategoriesController`).
+- [x] Backend: Módulo de Catálogo de Produtos (`domain/Product`, `ProductRepository`, `PrismaProductRepository`, `ProductsService`, `ProductsController`).
+- [x] Implementação de busca textual, filtro por categorias e paginação no catálogo público (`GET /api/products`).
+- [x] Proteção das rotas de cadastro (`POST /api/products` e `POST /api/categories`) restritas a `ADMIN` via `RolesGuard`.
+- [x] 100% dos testes unitários passando no Vitest (9 testes automatizados cobrindo Auth, Usuários, Produtos e Categorias com repositórios em memória).
 
 ## Funcionalidades em Andamento
-- [ ] TASK-05: Backend: Catálogo de Produtos e Categorias (CRUD administrativo, listagem pública, paginação e filtros).
+- [ ] TASK-06: Backend: Carrinho e Pedidos (validação de regras de produtos digitais, prevenção de compras duplicadas e persistência transacional).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.

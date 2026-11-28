@@ -1,24 +1,28 @@
 # Próxima Tarefa Prioritária — DigitalHub
 
 ## Identificador da Tarefa
-**TASK-05: Backend: Catálogo de Produtos e Categorias**
+**TASK-06: Backend: Carrinho e Pedidos**
 
 ## Objetivo
-Implementar os módulos de domínio `products` e `categories` no backend NestJS:
-- **Domain**: Entidades `Product` e `Category`, regras de negócio de ativação e contratos `ProductRepository` e `CategoryRepository`.
-- **Application**: Casos de uso `ListProductsUseCase` (com busca, filtros por categoria e ordenação), `GetProductBySlugUseCase`, `CreateProductUseCase` e `UpdateProductUseCase`.
-- **Infrastructure**: Implementação dos repositórios com Prisma.
-- **Presentation**: `ProductsController` (público e com endpoints administrativos protegidos por `RolesGuard(ADMIN)`) e `CategoriesController`.
+Implementar os módulos de domínio `cart` e `orders` no backend NestJS:
+- **Domain**: Entidades `Cart`, `CartItem`, `Order`, `OrderItem` e contratos `CartRepository` e `OrderRepository`.
+- **Regras de Negócio**:
+  - Restrição de produtos digitais perpétuos: verificar se o usuário já possui acesso concedido (`DigitalProductAccess`) antes de adicionar ou fechar pedido.
+  - Imutabilidade e snapshot de preços: fixar nome e valor unitário em centavos no `OrderItem`.
+  - Recálculo total exclusivamente no backend baseado no banco de dados.
+- **Application**: Casos de uso `AddToCartUseCase`, `GetCartUseCase`, `RemoveCartItemUseCase`, `CreateOrderFromCartUseCase`, `GetOrderDetailsUseCase`, `ListUserOrdersUseCase`.
+- **Infrastructure**: Implementação com Prisma em transações atômicas (`$transaction`).
+- **Presentation**: `CartController` e `OrdersController` protegidos por autenticação JWT e documentados no Swagger.
 
 ## Arquivos e Módulos Envolvidos
-- `apps/api/src/modules/products/*`
-- `apps/api/src/modules/categories/*`
+- `apps/api/src/modules/cart/*`
+- `apps/api/src/modules/orders/*`
 - `apps/api/src/app.module.ts`
 
 ## Pré-requisitos
-- TASK-04 concluída (Autenticação e guardas de autorização operacionais).
+- TASK-05 concluída (Catálogo de produtos operante).
 
 ## Critérios de Conclusão
-- Endpoints de listagem pública com paginação, filtros e busca.
-- Endpoints de criação/edição restritos a administradores.
-- Testes unitários de use cases validados no Vitest.
+- Total calculado unicamente no backend e persistido em centavos.
+- Usuário impedido de comprar item que já comprou anteriormente.
+- Testes unitários com Vitest cobrindo regras de negócio do carrinho e snapshots do pedido.
