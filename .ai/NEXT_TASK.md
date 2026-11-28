@@ -1,27 +1,24 @@
 # Próxima Tarefa Prioritária — DigitalHub
 
 ## Identificador da Tarefa
-**TASK-04: Implementação do Módulo de Auth e Usuários no Backend (NestJS)**
+**TASK-05: Backend: Catálogo de Produtos e Categorias**
 
 ## Objetivo
-Implementar a estrutura limpa de autenticação e gestão de usuários em `apps/api/src/modules/users` e `auth`, respeitando os círculos da Clean Architecture e DDD pragmático:
-- **Domain**: Entidade `User`, value objects e contrato `UserRepository`
-- **Application**: Casos de uso `RegisterUserUseCase`, `AuthenticateUserUseCase`, `GetUserProfileUseCase`
-- **Infrastructure**: Implementação `PrismaUserRepository`, estratégia JWT e hash seguro com bcrypt
-- **Presentation**: `AuthController`, DTOs validados via `class-validator` e documentação Swagger
+Implementar os módulos de domínio `products` e `categories` no backend NestJS:
+- **Domain**: Entidades `Product` e `Category`, regras de negócio de ativação e contratos `ProductRepository` e `CategoryRepository`.
+- **Application**: Casos de uso `ListProductsUseCase` (com busca, filtros por categoria e ordenação), `GetProductBySlugUseCase`, `CreateProductUseCase` e `UpdateProductUseCase`.
+- **Infrastructure**: Implementação dos repositórios com Prisma.
+- **Presentation**: `ProductsController` (público e com endpoints administrativos protegidos por `RolesGuard(ADMIN)`) e `CategoriesController`.
 
 ## Arquivos e Módulos Envolvidos
-- `apps/api/src/modules/users/domain/*`
-- `apps/api/src/modules/users/application/*`
-- `apps/api/src/modules/users/infrastructure/*`
-- `apps/api/src/modules/users/presentation/*`
-- `apps/api/src/modules/auth/*`
-- `apps/api/src/shared/*`
+- `apps/api/src/modules/products/*`
+- `apps/api/src/modules/categories/*`
+- `apps/api/src/app.module.ts`
 
 ## Pré-requisitos
-- TASK-03 concluída (Prisma schema e Prisma Client gerados).
+- TASK-04 concluída (Autenticação e guardas de autorização operacionais).
 
 ## Critérios de Conclusão
-- Casos de uso desacoplados de Prisma/NestJS com testes unitários usando In-Memory repository.
-- Endpoints `/api/auth/register` e `/api/auth/login` funcionais e documentados no Swagger.
-- Guardas de autorização JWT e roles (`CUSTOMER`, `ADMIN`).
+- Endpoints de listagem pública com paginação, filtros e busca.
+- Endpoints de criação/edição restritos a administradores.
+- Testes unitários de use cases validados no Vitest.
