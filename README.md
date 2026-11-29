@@ -124,7 +124,7 @@ pnpm --filter @digitalhub/api run dev
 # Em outro terminal:
 pnpm --filter @digitalhub/web run dev
 ```
-> O Frontend estará disponível em: `http://localhost:3000`
+> O Frontend estará disponível em: `http://localhost:4000`
 
 ---
 

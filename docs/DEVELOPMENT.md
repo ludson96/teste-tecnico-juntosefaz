@@ -33,7 +33,7 @@ Execute o backend e o frontend simultaneamente:
 ```bash
 pnpm dev
 ```
-- **Frontend (Web)**: `http://localhost:3000`
+- **Frontend (Web)**: `http://localhost:4000`
 - **Backend (API)**: `http://localhost:3333`
 - **Documentação Swagger**: `http://localhost:3333/api/docs`
 
