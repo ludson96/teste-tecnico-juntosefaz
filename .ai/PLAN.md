@@ -13,7 +13,7 @@ Status possíveis: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`
 | TASK-07 | Backend: Integração de Pagamento | Interface PaymentGateway, JuntosSeFazAdapter e status de transação | TASK-06 | COMPLETED |
 | TASK-08 | Backend: Downloads e Proteção de Arquivos | Endpoint seguro de entrega de arquivos para pedidos aprovados | TASK-07 | COMPLETED |
 | TASK-09 | Frontend: Base e Design System | Setup Next.js 16, Tailwind CSS e componentes shadcn/ui | TASK-02 | COMPLETED |
-| TASK-10 | Frontend: Catálogo e Detalhes | Vitrine de produtos digitais, busca e filtros por categoria | TASK-09 | PENDING |
+| TASK-10 | Frontend: Catálogo e Detalhes | Vitrine de produtos digitais, busca e filtros por categoria | TASK-09 | COMPLETED |
 | TASK-11 | Frontend: Carrinho e Checkout | Interface de checkout com feedback visual e acompanhamento de status | TASK-10, TASK-07 | PENDING |
 | TASK-12 | Frontend: Área do Cliente & Downloads | Histórico de compras e download de produtos adquiridos | TASK-11, TASK-08 | PENDING |
 | TASK-13 | Frontend: Painel Administrativo | Gestão de produtos, pedidos e visualização de transações | TASK-10, TASK-05 | PENDING |

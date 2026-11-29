@@ -20,15 +20,16 @@
 - [x] Backend: Módulo de Pagamentos com `PaymentGateway` desacoplado, adaptador `JuntosSeFazPaymentAdapter`, webhooks e concessão de acessos.
 - [x] Backend: Módulo de Downloads e Proteção de Arquivos (`modules/downloads`) com stream autenticado e verificação de posse.
 - [x] 100% dos testes unitários passando no Vitest (18 testes automatizados em 5 suítes).
-- [x] Frontend: Base e Design System configurados em `apps/web` (Next.js 16, Tailwind CSS, shadcn/ui):
-  - Componentes essenciais criados (`Button`, `Card`, `Input`, `Badge`, `Navbar`, `Footer`).
-  - Contextos reativos globais implementados (`AuthContext` e `CartContext`).
-  - Cliente de integração HTTP tipado com tratamento de tokens JWT (`apiFetch`).
-  - Layout global responsivo com navbar informando contador de itens no carrinho e estado do usuário.
-  - Compilação estática e tipagem TypeScript do Next.js 16 validadas com sucesso (`next build`).
+- [x] Frontend: Base e Design System configurados em `apps/web` (Next.js 16, Tailwind CSS, shadcn/ui, AuthContext e CartContext).
+- [x] Frontend: Catálogo de Produtos e Detalhes (`TASK-10`):
+  - Componente `ProductCard` com formatação monetária segura em BRL, tags de categoria e adição ao carrinho com feedback de sucesso/erro.
+  - Componente `CategoryFilter` com seleção dinâmica e filtro "Todas".
+  - Página `/catalog` com busca em tempo real, debounce, skeleton de carregamento e estado vazio amigável.
+  - Página dinâmica `/products/[slug]` com visão detalhada, garantias de acesso perpétuo, download imediato e botão de compra direta integrado ao carrinho.
+  - Compilação estática e rotas dinâmicas do Next.js 16 validadas com sucesso (`/catalog` e `/products/[slug]`).
 
 ## Funcionalidades em Andamento
-- [ ] TASK-10: Frontend: Catálogo e Detalhes do Produto (Vitrine com busca, filtros por categoria, skeleton loading e página de detalhes).
+- [ ] TASK-11: Frontend: Carrinho e Checkout (Página de carrinho `/cart`, checkout com seleção de método PIX/Boleto/Cartão, exibição de QR Code e pooling reativo de status).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
