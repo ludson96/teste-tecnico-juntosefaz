@@ -33,3 +33,8 @@
 - **Contexto**: Integração com gateway externo exige resiliência, facilidade de mock em testes e independência do provedor.
 - **Decisão**: Criar interface neutra `PaymentGateway` e adaptador concreto `JuntosSeFazPaymentAdapter`.
 - **Consequências**: Desacopla o fluxo de pedidos do fornecedor de pagamentos.
+
+## ADR-007: Compilação e Suíte de Testes com Vitest e Unplugin-SWC
+- **Contexto**: O NestJS requer metadados de decoradores (`emitDecoratorMetadata`) para injeção de dependências em testes de integração com controllers HTTP.
+- **Decisão**: Utilizar `unplugin-swc` integrado ao Vitest para transpilar os módulos preservando a metadata de injeção e executando os testes de integração com Supertest em milissegundos.
+- **Consequências**: Testes unitários e de integração executados em uma única ferramenta moderna e ultrarrápida, eliminando a lentidão do Jest tradicional.

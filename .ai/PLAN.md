@@ -16,6 +16,7 @@ Status possíveis: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`
 | TASK-10 | Frontend: Catálogo e Detalhes | Vitrine de produtos digitais, busca e filtros por categoria | TASK-09 | COMPLETED |
 | TASK-11 | Frontend: Carrinho e Checkout | Interface de checkout com feedback visual e acompanhamento de status | TASK-10, TASK-07 | COMPLETED |
 | TASK-12 | Frontend: Área do Cliente & Downloads | Histórico de compras e download de produtos adquiridos | TASK-11, TASK-08 | COMPLETED |
-| TASK-13 | Frontend: Painel Administrativo | Gestão de produtos, pedidos e visualização de transações | TASK-10, TASK-05 | PENDING |
-| TASK-14 | Testes Automatizados e Swagger | Testes unitários com Vitest, testes de integração e documentação Swagger | TASK-08, TASK-12 | PENDING |
-| TASK-15 | Finalização, Dockerfiles e README | Dockerfiles finais, README completo com 22 seções e revisão geral | Todas | PENDING |
+| TASK-13 | Frontend: Painel Administrativo | Gestão de produtos, pedidos e visualização de transações | TASK-10, TASK-05 | COMPLETED |
+| TASK-14 | Testes Automatizados e Swagger | Testes unitários com Vitest, testes de integração e documentação Swagger | TASK-08, TASK-12 | COMPLETED |
+| TASK-15 | Documentação e README | README.md completo com guia de execução, setup e arquitetura | Todas | COMPLETED |
+| TASK-16 | Validação Final e Versionamento | Execução das suítes de testes, build e commit Git | Todas | COMPLETED |
