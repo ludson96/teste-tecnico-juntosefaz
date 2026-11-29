@@ -15,14 +15,18 @@
 - [x] Criação do script de seed completo (`prisma/seed.ts`).
 - [x] Backend: Módulo de Usuários e Autenticação (JWT, DTOs, Guards, Swagger).
 - [x] Backend: Módulo de Categorias e Produtos com busca e paginação.
-- [x] Backend: Módulo de Carrinho (`Cart` e `CartItem`) com regra de quantidade única para produto digital perpétuo.
-- [x] Backend: Regra de negócio de prevenção de compra duplicada (`userAlreadyOwnsProduct`), impedindo adicionar ao carrinho ou finalizar pedido de itens aos quais o usuário já possua acesso concedido.
-- [x] Backend: Módulo de Pedidos (`Order` e `OrderItem`) com fixação de snapshot imutável de preço (`unitPrice`) em centavos e recálculo total seguro no backend.
-- [x] Esvaziamento atômico do carrinho após criação bem-sucedida do pedido.
-- [x] 100% dos testes unitários passando no Vitest (13 testes automatizados cobrindo Auth, Produtos, Categorias, Carrinho e Pedidos).
+- [x] Backend: Módulo de Carrinho com restrição de quantidade única.
+- [x] Backend: Módulo de Pedidos com snapshots de preço unitário e histórico transacional.
+- [x] Backend: Módulo de Pagamentos com `PaymentGateway` desacoplado, adaptador `JuntosSeFazPaymentAdapter`, webhooks e concessão de acessos.
+- [x] Backend: Módulo de Downloads e Proteção de Arquivos (`modules/downloads`):
+  - Interface `FileStorageService` e implementação `LocalFileStorageService` (armazenamento privado fora da raiz pública).
+  - Repositório `DownloadAccessRepository` e `PrismaDownloadAccessRepository`.
+  - Serviço `DownloadsService` validando estritamente a titularidade ativa em `DigitalProductAccess` (`GET /api/downloads/:productId`).
+  - Listagem dos produtos liberados para download do cliente (`GET /api/downloads/my-products`).
+- [x] 100% dos testes unitários passando no Vitest (18 testes automatizados em 5 suítes cobrindo Auth, Produtos, Categorias, Carrinho, Pedidos, Pagamentos e Downloads protegidos).
 
 ## Funcionalidades em Andamento
-- [ ] TASK-07: Backend: Módulo de Pagamentos (abstração PaymentGateway, adaptador JuntosSeFazAdapter, transições de status e webhooks idempotentes).
+- [ ] TASK-09: Frontend: Base e Design System (Next.js 16, Tailwind CSS, shadcn/ui e componentes globais de layout).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
