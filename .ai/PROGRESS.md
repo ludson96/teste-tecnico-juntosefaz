@@ -22,19 +22,14 @@
 - [x] 100% dos testes unitários passando no Vitest (18 testes automatizados em 5 suítes).
 - [x] Frontend: Base e Design System configurados em `apps/web` (Next.js 16, Tailwind CSS, shadcn/ui, AuthContext e CartContext).
 - [x] Frontend: Catálogo de Produtos e Detalhes (`TASK-10`) com filtros e busca em tempo real.
-- [x] Frontend: Autenticação, Carrinho e Checkout (`TASK-11`):
-  - Telas `/login` e `/register` integradas com JWT e credenciais de teste documentadas.
-  - Página `/cart` com listagem de itens, cálculo de subtotal/total em centavos, remoção individual e botão de criação de pedido (`/orders/checkout`).
-  - Página `/checkout/[orderId]` com escolha interativa de método (PIX, Cartão e Boleto).
-  - Geração de QR Code PIX dinâmico e código copia-e-cola com feedback visual de cópia.
-  - Linha digitável de boleto bancário com botão de cópia.
-  - Pooling reativo automático de status a cada 3 segundos (`GET /api/payments/order/:orderId/status`).
-  - Botão de simulação sandbox para aprovação instantânea via webhook.
-  - Tela de celebração de pagamento confirmado com link direto para os downloads liberados.
-  - Compilação do Next.js 16 validada com sucesso com 7 rotas mapeadas.
+- [x] Frontend: Autenticação, Carrinho e Checkout (`TASK-11`) com PIX, Cartão e Boleto.
+- [x] Frontend: Área do Cliente e Central de Downloads (`TASK-12`):
+  - Página `/my-downloads`: Listagem de produtos digitais adquiridos e botão de download com stream direto via Blob da API autenticada (`/api/downloads/:productId`).
+  - Página `/orders`: Histórico de compras com data, total em reais formatado, contagem de itens, status colorido (`PAID`, `PENDING`, `CANCELLED`) e botão de ação direta para pagamento pendente.
+  - Compilação validada com sucesso no Next.js 16 (9 rotas otimizadas).
 
 ## Funcionalidades em Andamento
-- [ ] TASK-12: Frontend: Área do Cliente e Downloads (`/my-downloads` e histórico de pedidos `/orders`).
+- [ ] TASK-13: Frontend: Painel Administrativo (`/admin` com cadastro de novos produtos, upload de capas, estatísticas de vendas e listagem geral de pedidos).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
