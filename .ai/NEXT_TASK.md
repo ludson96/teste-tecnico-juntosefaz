@@ -1,26 +1,30 @@
 # Próxima Tarefa Prioritária — DigitalHub
 
 ## Identificador da Tarefa
-**TASK-09: Frontend: Base e Design System (Next.js 16 & shadcn/ui)**
+**TASK-10: Frontend: Catálogo de Produtos e Detalhes**
 
 ## Objetivo
-Estruturar o projeto frontend em `apps/web`:
-- Configurar Tailwind CSS, variáveis de tema (cores modernas, tipografia, dark/light mode compatível).
-- Configurar componentes base do shadcn/ui (`Button`, `Input`, `Card`, `Badge`, `Dialog`, `DropdownMenu`).
-- Criar cliente HTTP tipado (`api-client.ts`) para integração transparente com o backend `@digitalhub/api`.
-- Implementar o Layout global (`Navbar`, `Footer`, indicação visual de itens no carrinho e status de autenticação).
+Implementar a vitrine e navegação rica de produtos no frontend Next.js 16:
+- **Página de Catálogo (`/catalog` e seção na home)**:
+  - Listagem paginada consumindo `GET /api/products`.
+  - Barra de busca em tempo real por nome/descrição.
+  - Filtro interativo por categorias (`GET /api/categories`).
+  - Feedback visual com skeletons de carregamento e estado vazio amigável quando nenhum item for encontrado.
+- **Card do Produto**:
+  - Exibição de capa, categoria, nome, preço formatado em BRL (`formatCurrency`) e botão de ação rápida ("Adicionar ao Carrinho" / "Ver Detalhes").
+- **Página de Detalhes (`/products/[slug]`)**:
+  - Exibição completa de descrição, prévia, garantia de entrega imediata e botão de compra.
 
 ## Arquivos e Módulos Envolvidos
-- `apps/web/src/app/layout.tsx`
-- `apps/web/src/app/page.tsx`
-- `apps/web/src/components/*`
-- `apps/web/src/lib/*`
-- `apps/web/tailwind.config.ts`
+- `apps/web/src/app/catalog/page.tsx`
+- `apps/web/src/app/products/[slug]/page.tsx`
+- `apps/web/src/components/product-card.tsx`
+- `apps/web/src/components/category-filter.tsx`
 
 ## Pré-requisitos
-- TASK-08 concluída (Todo o backend core, auth, catálogo, pagamentos e downloads operante e testado).
+- TASK-09 concluída (Base do Next.js 16, design system e contexts operacionais).
 
 ## Critérios de Conclusão
-- Design system moderno, limpo e responsivo configurado.
-- Header com navegação e estado de carrinho visível.
-- Configuração de build e dev funcionando no Next.js 16.
+- Vitrine navegável, responsiva e integrada à API.
+- Adição de produto ao carrinho diretamente do card.
+- Build validado no Next.js 16.

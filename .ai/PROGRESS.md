@@ -18,15 +18,17 @@
 - [x] Backend: Módulo de Carrinho com restrição de quantidade única.
 - [x] Backend: Módulo de Pedidos com snapshots de preço unitário e histórico transacional.
 - [x] Backend: Módulo de Pagamentos com `PaymentGateway` desacoplado, adaptador `JuntosSeFazPaymentAdapter`, webhooks e concessão de acessos.
-- [x] Backend: Módulo de Downloads e Proteção de Arquivos (`modules/downloads`):
-  - Interface `FileStorageService` e implementação `LocalFileStorageService` (armazenamento privado fora da raiz pública).
-  - Repositório `DownloadAccessRepository` e `PrismaDownloadAccessRepository`.
-  - Serviço `DownloadsService` validando estritamente a titularidade ativa em `DigitalProductAccess` (`GET /api/downloads/:productId`).
-  - Listagem dos produtos liberados para download do cliente (`GET /api/downloads/my-products`).
-- [x] 100% dos testes unitários passando no Vitest (18 testes automatizados em 5 suítes cobrindo Auth, Produtos, Categorias, Carrinho, Pedidos, Pagamentos e Downloads protegidos).
+- [x] Backend: Módulo de Downloads e Proteção de Arquivos (`modules/downloads`) com stream autenticado e verificação de posse.
+- [x] 100% dos testes unitários passando no Vitest (18 testes automatizados em 5 suítes).
+- [x] Frontend: Base e Design System configurados em `apps/web` (Next.js 16, Tailwind CSS, shadcn/ui):
+  - Componentes essenciais criados (`Button`, `Card`, `Input`, `Badge`, `Navbar`, `Footer`).
+  - Contextos reativos globais implementados (`AuthContext` e `CartContext`).
+  - Cliente de integração HTTP tipado com tratamento de tokens JWT (`apiFetch`).
+  - Layout global responsivo com navbar informando contador de itens no carrinho e estado do usuário.
+  - Compilação estática e tipagem TypeScript do Next.js 16 validadas com sucesso (`next build`).
 
 ## Funcionalidades em Andamento
-- [ ] TASK-09: Frontend: Base e Design System (Next.js 16, Tailwind CSS, shadcn/ui e componentes globais de layout).
+- [ ] TASK-10: Frontend: Catálogo e Detalhes do Produto (Vitrine com busca, filtros por categoria, skeleton loading e página de detalhes).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
