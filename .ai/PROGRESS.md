@@ -21,15 +21,20 @@
 - [x] Backend: Módulo de Downloads e Proteção de Arquivos (`modules/downloads`) com stream autenticado e verificação de posse.
 - [x] 100% dos testes unitários passando no Vitest (18 testes automatizados em 5 suítes).
 - [x] Frontend: Base e Design System configurados em `apps/web` (Next.js 16, Tailwind CSS, shadcn/ui, AuthContext e CartContext).
-- [x] Frontend: Catálogo de Produtos e Detalhes (`TASK-10`):
-  - Componente `ProductCard` com formatação monetária segura em BRL, tags de categoria e adição ao carrinho com feedback de sucesso/erro.
-  - Componente `CategoryFilter` com seleção dinâmica e filtro "Todas".
-  - Página `/catalog` com busca em tempo real, debounce, skeleton de carregamento e estado vazio amigável.
-  - Página dinâmica `/products/[slug]` com visão detalhada, garantias de acesso perpétuo, download imediato e botão de compra direta integrado ao carrinho.
-  - Compilação estática e rotas dinâmicas do Next.js 16 validadas com sucesso (`/catalog` e `/products/[slug]`).
+- [x] Frontend: Catálogo de Produtos e Detalhes (`TASK-10`) com filtros e busca em tempo real.
+- [x] Frontend: Autenticação, Carrinho e Checkout (`TASK-11`):
+  - Telas `/login` e `/register` integradas com JWT e credenciais de teste documentadas.
+  - Página `/cart` com listagem de itens, cálculo de subtotal/total em centavos, remoção individual e botão de criação de pedido (`/orders/checkout`).
+  - Página `/checkout/[orderId]` com escolha interativa de método (PIX, Cartão e Boleto).
+  - Geração de QR Code PIX dinâmico e código copia-e-cola com feedback visual de cópia.
+  - Linha digitável de boleto bancário com botão de cópia.
+  - Pooling reativo automático de status a cada 3 segundos (`GET /api/payments/order/:orderId/status`).
+  - Botão de simulação sandbox para aprovação instantânea via webhook.
+  - Tela de celebração de pagamento confirmado com link direto para os downloads liberados.
+  - Compilação do Next.js 16 validada com sucesso com 7 rotas mapeadas.
 
 ## Funcionalidades em Andamento
-- [ ] TASK-11: Frontend: Carrinho e Checkout (Página de carrinho `/cart`, checkout com seleção de método PIX/Boleto/Cartão, exibição de QR Code e pooling reativo de status).
+- [ ] TASK-12: Frontend: Área do Cliente e Downloads (`/my-downloads` e histórico de pedidos `/orders`).
 
 ## Testes Executados
 - Nenhum teste de código executado nesta fase preliminar de planejamento.
