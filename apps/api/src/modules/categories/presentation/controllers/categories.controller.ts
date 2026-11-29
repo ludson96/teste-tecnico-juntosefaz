@@ -1,10 +1,10 @@
 import { Controller, Get, Post, Body, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { CategoriesService } from '../application/services/categories.service';
-import { CreateCategoryDto } from './dto/category.dto';
-import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
-import { RolesGuard, Roles } from '../../../common/guards/roles.guard';
-import { UserRole } from '../../users/domain/entities/user.entity';
+import { CategoriesService } from '../../application/services/categories.service';
+import { CreateCategoryDto } from '../dto/category.dto';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { RolesGuard, Roles } from '../../../../common/guards/roles.guard';
+import { UserRole } from '../../../users/domain/entities/user.entity';
 
 @ApiTags('Categories')
 @Controller('categories')

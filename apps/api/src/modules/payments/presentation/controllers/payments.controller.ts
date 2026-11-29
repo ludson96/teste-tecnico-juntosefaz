@@ -1,9 +1,9 @@
 import { Controller, Post, Get, Body, Param, Headers, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { PaymentsService } from '../application/services/payments.service';
-import { InitiatePaymentDto, WebhookNotificationDto } from './dto/payment.dto';
-import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
-import { CurrentUser } from '../../../common/decorators/current-user.decorator';
+import { PaymentsService } from '../../application/services/payments.service';
+import { InitiatePaymentDto, WebhookNotificationDto } from '../dto/payment.dto';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { CurrentUser } from '../../../../common/decorators/current-user.decorator';
 
 @ApiTags('Payments')
 @Controller('payments')

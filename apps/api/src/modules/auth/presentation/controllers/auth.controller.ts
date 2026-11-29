@@ -8,13 +8,13 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { RegisterDto, LoginDto } from './dto/auth.dto';
-import { RegisterUserUseCase } from '../../users/application/use-cases/register-user.use-case';
-import { AuthenticateUserUseCase } from '../../users/application/use-cases/authenticate-user.use-case';
-import { GetUserProfileUseCase } from '../../users/application/use-cases/get-user-profile.use-case';
+import { RegisterDto, LoginDto } from '../dto/auth.dto';
+import { RegisterUserUseCase } from '../../../users/application/use-cases/register-user.use-case';
+import { AuthenticateUserUseCase } from '../../../users/application/use-cases/authenticate-user.use-case';
+import { GetUserProfileUseCase } from '../../../users/application/use-cases/get-user-profile.use-case';
 import { JwtService } from '@nestjs/jwt';
-import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
-import { CurrentUser } from '../../../common/decorators/current-user.decorator';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { CurrentUser } from '../../../../common/decorators/current-user.decorator';
 
 @ApiTags('Auth')
 @Controller('auth')

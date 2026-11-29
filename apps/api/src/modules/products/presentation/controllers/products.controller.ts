@@ -1,10 +1,10 @@
 import { Controller, Get, Post, Body, Param, Query, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { ProductsService } from '../application/services/products.service';
-import { CreateProductDto, QueryProductsDto } from './dto/product.dto';
-import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
-import { RolesGuard, Roles } from '../../../common/guards/roles.guard';
-import { UserRole } from '../../users/domain/entities/user.entity';
+import { ProductsService } from '../../application/services/products.service';
+import { CreateProductDto, QueryProductsDto } from '../dto/product.dto';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { RolesGuard, Roles } from '../../../../common/guards/roles.guard';
+import { UserRole } from '../../../users/domain/entities/user.entity';
 
 @ApiTags('Products')
 @Controller('products')

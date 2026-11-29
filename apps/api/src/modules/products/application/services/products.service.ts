@@ -5,7 +5,7 @@ import {
   FindProductsFilter,
   PaginatedProducts,
 } from '../../domain/repositories/product.repository.interface';
-import { CategoryRepository } from '../../categories/domain/repositories/category.repository.interface';
+import { CategoryRepository } from '../../../categories/domain/repositories/category.repository.interface';
 
 export interface CreateProductInput {
   name: string;
@@ -37,6 +37,7 @@ export class ProductsService {
 
     const product = Product.create({
       ...input,
+      isActive: input.isActive ?? true,
       categoryName: category.name,
     });
 
