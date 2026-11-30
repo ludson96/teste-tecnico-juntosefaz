@@ -14,7 +14,7 @@ import { apiFetch } from '@/lib/api';
 export default function CartPage() {
   const router = useRouter();
   const { user } = useAuth();
-  const { cart, removeItem, clearCart, loading } = useCart();
+  const { cart, removeItem, clearCart, refreshCart, loading } = useCart();
   const [checkingOut, setCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 

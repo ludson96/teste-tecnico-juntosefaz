@@ -4,6 +4,7 @@ import { PaymentRepository } from '../../domain/repositories/payment.repository.
 import { PaymentGateway } from '../../domain/gateways/payment-gateway.interface';
 import { OrderRepository } from '../../../orders/domain/repositories/order.repository.interface';
 import { UserRepository } from '../../../users/domain/repositories/user.repository.interface';
+import { CartRepository } from '../../../cart/domain/repositories/cart.repository.interface';
 
 export interface InitiatePaymentInput {
   orderId: string;
@@ -20,6 +21,7 @@ export class PaymentsService {
     private readonly paymentGateway: PaymentGateway,
     private readonly orderRepository: OrderRepository,
     private readonly userRepository: UserRepository,
+    private readonly cartRepository?: CartRepository,
   ) {}
 
   async initiatePayment(userId: string, input: InitiatePaymentInput) {
@@ -65,6 +67,18 @@ export class PaymentsService {
     payment.setExternalId(gatewayResult.externalId);
     await this.paymentRepository.update(payment);
     await this.paymentRepository.logEvent(payment.id, 'PAYMENT_INITIATED', gatewayResult);
+
+    // Esvazia o carrinho do usuário após a escolha e geração do método de pagamento
+    if (this.cartRepository) {
+      try {
+        const cart = await this.cartRepository.findOrCreateByUserId(userId);
+        if (cart) {
+          await this.cartRepository.clearCart(cart.id);
+        }
+      } catch {
+        // Não falha a inicialização do pagamento caso o carrinho já esteja limpo
+      }
+    }
 
     return {
       paymentId: payment.id,

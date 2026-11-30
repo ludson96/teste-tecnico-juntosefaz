@@ -9,9 +9,11 @@ import { OrdersModule } from '../orders/orders.module';
 import { ORDER_REPOSITORY_TOKEN } from '../orders/domain/repositories/order.repository.interface';
 import { UsersModule } from '../users/users.module';
 import { USER_REPOSITORY_TOKEN } from '../users/domain/repositories/user.repository.interface';
+import { CartModule } from '../cart/cart.module';
+import { CART_REPOSITORY_TOKEN } from '../cart/domain/repositories/cart.repository.interface';
 
 @Module({
-  imports: [OrdersModule, UsersModule],
+  imports: [OrdersModule, UsersModule, CartModule],
   controllers: [PaymentsController],
   providers: [
     PrismaPaymentRepository,
@@ -26,13 +28,14 @@ import { USER_REPOSITORY_TOKEN } from '../users/domain/repositories/user.reposit
     },
     {
       provide: PaymentsService,
-      useFactory: (payRepo, gateway, orderRepo, userRepo) =>
-        new PaymentsService(payRepo, gateway, orderRepo, userRepo),
+      useFactory: (payRepo, gateway, orderRepo, userRepo, cartRepo) =>
+        new PaymentsService(payRepo, gateway, orderRepo, userRepo, cartRepo),
       inject: [
         PAYMENT_REPOSITORY_TOKEN,
         PAYMENT_GATEWAY_TOKEN,
         ORDER_REPOSITORY_TOKEN,
         USER_REPOSITORY_TOKEN,
+        CART_REPOSITORY_TOKEN,
       ],
     },
   ],

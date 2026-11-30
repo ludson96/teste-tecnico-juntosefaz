@@ -24,6 +24,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/utils';
 import { apiFetch } from '@/lib/api';
+import { useCart } from '@/contexts/cart-context';
 
 interface OrderDetails {
   id: string;
@@ -52,6 +53,7 @@ export default function CheckoutPage() {
   const params = useParams();
   const orderId = params?.orderId as string;
   const router = useRouter();
+  const { refreshCart, refreshPurchasedProducts } = useCart();
 
   const [order, setOrder] = useState<OrderDetails | null>(null);
   const [selectedMethod, setSelectedMethod] = useState<'PIX' | 'CREDIT_CARD' | 'BOLETO'>('PIX');
@@ -91,6 +93,8 @@ export default function CheckoutPage() {
         .then((res) => {
           if (res.status === 'APPROVED' || res.status === 'PAID') {
             setCurrentStatus('PAID');
+            refreshCart();
+            refreshPurchasedProducts();
           }
         })
         .catch(() => {});
@@ -112,6 +116,8 @@ export default function CheckoutPage() {
       });
       setInstruction(res);
       setCurrentStatus(res.status);
+      // Atualiza o carrinho agora que o método de pagamento foi escolhido e iniciado
+      await refreshCart();
     } catch (err: any) {
       alert(err.message || 'Falha ao gerar instruções de pagamento');
     } finally {
@@ -141,6 +147,8 @@ export default function CheckoutPage() {
         }),
       });
       setCurrentStatus('PAID');
+      await refreshCart();
+      await refreshPurchasedProducts();
     } catch (err: any) {
       alert('Erro ao confirmar pagamento simulado: ' + err.message);
     } finally {

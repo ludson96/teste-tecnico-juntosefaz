@@ -55,9 +55,6 @@ export class OrdersService {
 
     const savedOrder = await this.orderRepository.create(order);
 
-    // Esvazia o carrinho do usuário após criação com sucesso do pedido
-    await this.cartRepository.clearCart(cart.id);
-
     return savedOrder;
   }
 
