@@ -52,7 +52,7 @@ export default function HomePage() {
                   Ver Ofertas do Dia <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/catalog?categorySlug=cursos">
+              <Link href="/catalog?categorySlug=cursos-online">
                 <Button size="lg" className="bg-white/15 hover:bg-white text-white hover:text-primary border border-white/40 font-semibold shadow-xs transition-colors">
                   Explorar Cursos
                 </Button>
@@ -119,7 +119,7 @@ export default function HomePage() {
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Link
-            href="/catalog?categorySlug=e-books"
+            href="/catalog?categorySlug=ebooks"
             className="flex items-center gap-3 p-3.5 bg-card rounded-lg border border-border shadow-2xs hover:shadow-md hover:border-primary/50 transition-all group"
           >
             <div className="h-11 w-11 rounded-full bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center">
@@ -132,7 +132,7 @@ export default function HomePage() {
           </Link>
 
           <Link
-            href="/catalog?categorySlug=cursos"
+            href="/catalog?categorySlug=cursos-online"
             className="flex items-center gap-3 p-3.5 bg-card rounded-lg border border-border shadow-2xs hover:shadow-md hover:border-primary/50 transition-all group"
           >
             <div className="h-11 w-11 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center">
