@@ -75,11 +75,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
       {/* Conteúdo com Tipografia e Preços estilo Mercado Livre */}
       <CardHeader className="p-4 pb-2 flex-1 space-y-1.5">
-        <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-          <Zap className="h-3 w-3 fill-emerald-600 dark:fill-emerald-400" />
-          <span>ENTREGA IMEDIATA FULL</span>
-        </div>
-
         <Link href={`/products/${product.slug}`} className="block">
           <h3 className="text-sm font-normal text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
             {product.name}
@@ -91,15 +86,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Bloco de Preço */}
         <div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-light text-foreground tracking-tight">
+            <span className="text-2xl font-semibold text-primary tracking-tight">
               {formatCurrency(product.price)}
             </span>
-            <span className="text-xs font-semibold text-emerald-600">
+            <span className="text-xs font-bold text-primary/80">
               15% OFF
             </span>
           </div>
           <p className="text-xs text-muted-foreground">
-            em <span className="text-emerald-600 font-medium">{installments}x de R$ {installmentValue} sem juros</span>
+            em <span className="text-primary font-medium">{installments}x de R$ {installmentValue} sem juros</span>
           </p>
         </div>
 

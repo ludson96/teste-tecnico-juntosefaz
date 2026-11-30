@@ -1,73 +1,62 @@
 import React from 'react';
-import Link from 'next/link';
-import { Package, ShieldCheck, Download, CreditCard, Sparkles } from 'lucide-react';
+import { Package, ShieldCheck, Download, CreditCard } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="border-t bg-card text-muted-foreground mt-auto">
-      {/* Faixa Superior de Vantagens do Rodapé */}
-      <div className="border-b border-border py-8 bg-muted/20">
-        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
-          <div className="flex flex-col md:flex-row items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <Download className="h-6 w-6" />
+      <div className="container mx-auto px-4 py-6">
+        {/* Linha Principal: Logo à Esquerda e Pilares Compactos à Direita */}
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-border">
+          {/* Logo e Nome da Plataforma à Esquerda */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="h-9 w-9 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
+              <Package className="h-5 w-5" />
             </div>
-            <div>
-              <h4 className="text-sm font-bold text-foreground">Download Instantâneo</h4>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Liberação imediata no seu painel assim que o pagamento for confirmado.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-              <CreditCard className="h-6 w-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-foreground">Pagamento 100% Seguro</h4>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Pague com PIX com desconto, Cartão de Crédito em até 6x ou Boleto bancário.
-              </p>
+            <div className="flex flex-col">
+              <span className="font-extrabold text-base text-foreground leading-tight">DigitalHub</span>
+              <span className="text-xs text-muted-foreground">E-commerce de Produtos Digitais</span>
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-6 w-6" />
+          {/* Pilares Compactos à Direita */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-8 w-full lg:w-auto">
+            {/* Download Instantâneo */}
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <Download className="h-4 w-4" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-foreground">Download Instantâneo</span>
+                <span className="text-[11px] text-muted-foreground">Acesso imediato no painel</span>
+              </div>
             </div>
-            <div>
-              <h4 className="text-sm font-bold text-foreground">Garantia & Posse Perpétua</h4>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Seus arquivos ficam salvos para sempre com downloads ilimitados na sua conta.
-              </p>
+
+            {/* Pagamento Seguro */}
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                <CreditCard className="h-4 w-4" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-foreground">Pagamento 100% Seguro</span>
+                <span className="text-[11px] text-muted-foreground">PIX, Boleto e Cartão em até 6x</span>
+              </div>
+            </div>
+
+            {/* Acesso Vitalício */}
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
+                <ShieldCheck className="h-4 w-4" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-foreground">Acesso Vitalício</span>
+                <span className="text-[11px] text-muted-foreground">Posse definitiva dos arquivos</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Links Institucionais e Informações */}
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-border pb-6 text-xs">
-          <div className="flex items-center gap-2">
-            <div className="h-7 w-7 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
-              <Package className="h-4 w-4" />
-            </div>
-            <span className="font-extrabold text-sm text-foreground">DigitalHub</span>
-            <span className="text-muted-foreground">· E-commerce de Produtos Digitais</span>
-          </div>
-
-          <nav className="flex flex-wrap items-center gap-4 text-xs font-medium">
-            <Link href="/catalog" className="hover:text-primary transition-colors">
-              Catálogo Completo
-            </Link>
-            <Link href="/my-downloads" className="hover:text-primary transition-colors">
-              Área de Downloads
-            </Link>
-          </nav>
-        </div>
-
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] text-muted-foreground">
+        {/* Copyright e Informações */}
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted-foreground">
           <p>© {new Date().getFullYear()} DigitalHub Brasil. Todos os direitos reservados.</p>
           <p>Desenvolvido para o teste técnico Full Stack Júnior — Juntos Se Faz.</p>
         </div>

@@ -23,6 +23,11 @@ export const Navbar: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const router = useRouter();
 
+  const handleLogout = () => {
+    logout();
+    router.push('/');
+  };
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchTerm.trim()) {
@@ -89,7 +94,7 @@ export const Navbar: React.FC = () => {
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={logout}
+                  onClick={handleLogout}
                   title="Sair"
                   className="text-white hover:bg-white/15 hover:text-white h-8 w-8"
                 >
