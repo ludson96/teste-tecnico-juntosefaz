@@ -34,11 +34,6 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-primary text-primary-foreground shadow-md">
-      {/* Top Banner Mercado Livre Style */}
-      <div className="bg-primary/95 text-[11px] text-primary-foreground/90 border-b border-white/10 py-1 px-4 text-center">
-        ⚡ <strong>Entrega Digital Imediata:</strong> receba seus e-books, cursos e templates na hora via PIX ou Cartão!
-      </div>
-
       <div className="container mx-auto px-4 py-2.5">
         {/* Linha Principal: Logo + Barra de Busca Estilo Mercado Livre + Ações */}
         <div className="flex items-center justify-between gap-4">
@@ -170,30 +165,6 @@ export const Navbar: React.FC = () => {
             >
               <Menu className="h-3.5 w-3.5" />
               <span>Categorias</span>
-            </Link>
-            <Link
-              href="/catalog"
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              Ofertas do Dia
-            </Link>
-            <Link
-              href="/catalog?categorySlug=cursos"
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              Cursos
-            </Link>
-            <Link
-              href="/catalog?categorySlug=e-books"
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              E-books
-            </Link>
-            <Link
-              href="/catalog?categorySlug=templates"
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              Templates
             </Link>
             {user && (
               <Link

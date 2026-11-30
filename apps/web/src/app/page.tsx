@@ -53,7 +53,7 @@ export default function HomePage() {
                 </Button>
               </Link>
               <Link href="/catalog?categorySlug=cursos">
-                <Button size="lg" variant="outline" className="text-white border-white/40 hover:bg-white/10 hover:text-white font-semibold">
+                <Button size="lg" className="bg-white/15 hover:bg-white text-white hover:text-primary border border-white/40 font-semibold shadow-xs transition-colors">
                   Explorar Cursos
                 </Button>
               </Link>
@@ -122,7 +122,7 @@ export default function HomePage() {
             href="/catalog?categorySlug=e-books"
             className="flex items-center gap-3 p-3.5 bg-card rounded-lg border border-border shadow-2xs hover:shadow-md hover:border-primary/50 transition-all group"
           >
-            <div className="h-11 w-11 rounded-full bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="h-11 w-11 rounded-full bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center">
               <BookOpen className="h-5 w-5" />
             </div>
             <div>
@@ -135,7 +135,7 @@ export default function HomePage() {
             href="/catalog?categorySlug=cursos"
             className="flex items-center gap-3 p-3.5 bg-card rounded-lg border border-border shadow-2xs hover:shadow-md hover:border-primary/50 transition-all group"
           >
-            <div className="h-11 w-11 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="h-11 w-11 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center">
               <Award className="h-5 w-5" />
             </div>
             <div>
@@ -148,7 +148,7 @@ export default function HomePage() {
             href="/catalog?categorySlug=templates"
             className="flex items-center gap-3 p-3.5 bg-card rounded-lg border border-border shadow-2xs hover:shadow-md hover:border-primary/50 transition-all group"
           >
-            <div className="h-11 w-11 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="h-11 w-11 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center">
               <Layers className="h-5 w-5" />
             </div>
             <div>
@@ -161,7 +161,7 @@ export default function HomePage() {
             href="/catalog"
             className="flex items-center gap-3 p-3.5 bg-card rounded-lg border border-border shadow-2xs hover:shadow-md hover:border-primary/50 transition-all group"
           >
-            <div className="h-11 w-11 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="h-11 w-11 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>

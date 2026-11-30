@@ -61,15 +61,6 @@ export const Footer: React.FC = () => {
             <Link href="/catalog" className="hover:text-primary transition-colors">
               Catálogo Completo
             </Link>
-            <Link href="/catalog?categorySlug=e-books" className="hover:text-primary transition-colors">
-              E-books
-            </Link>
-            <Link href="/catalog?categorySlug=cursos" className="hover:text-primary transition-colors">
-              Cursos
-            </Link>
-            <Link href="/catalog?categorySlug=templates" className="hover:text-primary transition-colors">
-              Templates
-            </Link>
             <Link href="/my-downloads" className="hover:text-primary transition-colors">
               Área de Downloads
             </Link>

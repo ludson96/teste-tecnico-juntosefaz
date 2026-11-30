@@ -69,13 +69,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <img
           src={product.imageUrl}
           alt={product.name}
-          className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105"
+          className="object-contain w-full h-full"
         />
-        {product.categoryName && (
-          <Badge className="absolute top-2 left-2 shadow-xs bg-slate-900/80 hover:bg-slate-900 text-[10px] uppercase font-bold tracking-wider" variant="secondary">
-            {product.categoryName}
-          </Badge>
-        )}
       </Link>
 
       {/* Conteúdo com Tipografia e Preços estilo Mercado Livre */}
