@@ -88,7 +88,9 @@ export const Navbar: React.FC = () => {
                     className="text-white hover:bg-white/15 hover:text-white text-xs gap-1.5 font-medium px-2 sm:px-3"
                   >
                     <UserIcon className="h-4 w-4" />
-                    <span className="hidden md:inline">Olá, {user.name.split(' ')[0]}</span>
+                    <span className="hidden md:inline">
+                      Olá, {user.name ? (user.name.includes('@') ? user.name.split('@')[0] : user.name.split(' ')[0]) : 'Cliente'}
+                    </span>
                   </Button>
                 </Link>
                 <Button
