@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Button } from '@/components/ui/button';
+import { Tag } from 'lucide-react';
 
 export interface Category {
   id: string;
@@ -21,25 +21,31 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   onSelectCategory,
 }) => {
   return (
-    <div className="flex flex-wrap gap-2 items-center">
-      <Button
-        variant={selectedCategory === '' ? 'default' : 'outline'}
-        size="sm"
+    <div className="flex flex-wrap gap-1.5 items-center">
+      <button
+        type="button"
         onClick={() => onSelectCategory('')}
-        className="text-xs rounded-full"
+        className={`px-3 py-1.5 text-xs rounded-full font-medium transition-all ${
+          selectedCategory === ''
+            ? 'bg-primary text-white shadow-xs'
+            : 'bg-card text-foreground border border-border hover:border-primary/50'
+        }`}
       >
-        Todas
-      </Button>
+        Todas as categorias
+      </button>
       {categories.map((cat) => (
-        <Button
+        <button
           key={cat.id}
-          variant={selectedCategory === cat.slug ? 'default' : 'outline'}
-          size="sm"
+          type="button"
           onClick={() => onSelectCategory(cat.slug)}
-          className="text-xs rounded-full"
+          className={`px-3 py-1.5 text-xs rounded-full font-medium transition-all ${
+            selectedCategory === cat.slug
+              ? 'bg-primary text-white shadow-xs'
+              : 'bg-card text-foreground border border-border hover:border-primary/50'
+          }`}
         >
           {cat.name}
-        </Button>
+        </button>
       ))}
     </div>
   );

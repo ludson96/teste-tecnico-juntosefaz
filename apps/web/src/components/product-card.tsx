@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ShoppingCart, Check, Eye, Trash2 } from 'lucide-react';
+import { ShoppingCart, Check, Eye, Trash2, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/utils';
 import { useCart } from '@/contexts/cart-context';
@@ -58,53 +58,76 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
   };
 
+  // Cálculo ilustrativo de parcelamento estilo Mercado Livre
+  const installments = 6;
+  const installmentValue = (product.price / 100 / installments).toFixed(2).replace('.', ',');
+
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-200 hover:shadow-md hover:border-primary/50 group">
-      <Link href={`/products/${product.slug}`} className="block relative aspect-video overflow-hidden bg-muted">
+    <Card className="flex flex-col overflow-hidden bg-card rounded-lg border border-border/80 shadow-sm transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 group">
+      {/* Imagem do Produto */}
+      <Link href={`/products/${product.slug}`} className="block relative aspect-[4/3] overflow-hidden bg-white border-b border-border/40 p-2">
         <img
           src={product.imageUrl}
           alt={product.name}
-          className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+          className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105"
         />
         {product.categoryName && (
-          <Badge className="absolute top-2.5 left-2.5 shadow-sm" variant="secondary">
+          <Badge className="absolute top-2 left-2 shadow-xs bg-slate-900/80 hover:bg-slate-900 text-[10px] uppercase font-bold tracking-wider" variant="secondary">
             {product.categoryName}
           </Badge>
         )}
       </Link>
 
-      <CardHeader className="p-4 flex-1">
-        <Link href={`/products/${product.slug}`}>
-          <CardTitle className="text-base line-clamp-1 group-hover:text-primary transition-colors">
+      {/* Conteúdo com Tipografia e Preços estilo Mercado Livre */}
+      <CardHeader className="p-4 pb-2 flex-1 space-y-1.5">
+        <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+          <Zap className="h-3 w-3 fill-emerald-600 dark:fill-emerald-400" />
+          <span>ENTREGA IMEDIATA FULL</span>
+        </div>
+
+        <Link href={`/products/${product.slug}`} className="block">
+          <h3 className="text-sm font-normal text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
             {product.name}
-          </CardTitle>
+          </h3>
         </Link>
-        <p className="text-xs text-muted-foreground line-clamp-2 mt-1">
-          {product.description}
-        </p>
       </CardHeader>
 
-      <CardContent className="p-4 pt-0">
-        <div className="flex items-baseline justify-between">
-          <span className="text-lg font-bold text-foreground">
-            {formatCurrency(product.price)}
-          </span>
-          <span className="text-[11px] text-muted-foreground">Acesso Vitalício</span>
+      <CardContent className="p-4 pt-0 space-y-1">
+        {/* Bloco de Preço */}
+        <div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-2xl font-light text-foreground tracking-tight">
+              {formatCurrency(product.price)}
+            </span>
+            <span className="text-xs font-semibold text-emerald-600">
+              15% OFF
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            em <span className="text-emerald-600 font-medium">{installments}x de R$ {installmentValue} sem juros</span>
+          </p>
         </div>
+
+        <div className="pt-1">
+          <span className="inline-block text-[11px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">
+            Download Instantâneo
+          </span>
+        </div>
+
         {errorMsg && (
-          <p className="text-xs text-destructive mt-1.5 font-medium">{errorMsg}</p>
+          <p className="text-xs text-destructive mt-1 font-medium">{errorMsg}</p>
         )}
       </CardContent>
 
-      <CardFooter className="p-4 pt-0 flex gap-2">
+      <CardFooter className="p-4 pt-2 flex gap-2 border-t border-border/40 bg-muted/10">
         <Link href={`/products/${product.slug}`} className="flex-1">
-          <Button variant="outline" size="sm" className="w-full gap-1.5 text-xs">
+          <Button variant="outline" size="sm" className="w-full gap-1 text-xs font-medium h-9">
             <Eye className="h-3.5 w-3.5" /> Detalhes
           </Button>
         </Link>
         <Button
           size="sm"
-          className="flex-1 gap-1.5 text-xs transition-colors"
+          className="flex-1 gap-1.5 text-xs font-semibold h-9 transition-colors"
           onClick={handleCartClick}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -118,7 +141,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           ) : inCart ? (
             isHovered ? (
               <>
-                <Trash2 className="h-3.5 w-3.5" /> Remover do carrinho
+                <Trash2 className="h-3.5 w-3.5" /> Remover
               </>
             ) : (
               <>
@@ -127,7 +150,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             )
           ) : (
             <>
-              <ShoppingCart className="h-3.5 w-3.5" /> Adicionar ao Carrinho
+              <ShoppingCart className="h-3.5 w-3.5" /> Adicionar
             </>
           )}
         </Button>
