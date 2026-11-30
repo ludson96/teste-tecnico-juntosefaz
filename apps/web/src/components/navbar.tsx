@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -12,16 +12,51 @@ import {
   Search,
   Download,
   Menu,
+  ChevronDown,
+  BookOpen,
+  Award,
+  Layers,
+  Sparkles,
+  ArrowRight,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-context';
 import { useCart } from '@/contexts/cart-context';
 import { Button } from './ui/button';
+import { apiFetch } from '@/lib/api';
+
+interface CategoryItem {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string;
+}
 
 export const Navbar: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
   const { itemCount } = useCart();
   const [searchTerm, setSearchTerm] = useState('');
+  const [categories, setCategories] = useState<CategoryItem[]>([]);
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const categoriesRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  // Carrega categorias da API
+  useEffect(() => {
+    apiFetch<CategoryItem[]>('/categories')
+      .then((data) => setCategories(data))
+      .catch(() => {});
+  }, []);
+
+  // Fecha o dropdown se clicar fora
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (categoriesRef.current && !categoriesRef.current.contains(event.target as Node)) {
+        setIsCategoriesOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -35,6 +70,19 @@ export const Navbar: React.FC = () => {
     } else {
       router.push('/catalog');
     }
+  };
+
+  const getCategoryIcon = (slug: string) => {
+    if (slug.includes('ebook') || slug.includes('book')) {
+      return <BookOpen className="h-4 w-4 text-primary" />;
+    }
+    if (slug.includes('curso')) {
+      return <Award className="h-4 w-4 text-emerald-600" />;
+    }
+    if (slug.includes('template')) {
+      return <Layers className="h-4 w-4 text-purple-600" />;
+    }
+    return <Sparkles className="h-4 w-4 text-amber-600" />;
   };
 
   return (
@@ -163,16 +211,88 @@ export const Navbar: React.FC = () => {
           </button>
         </form>
 
-        {/* Linha Secundária de Navegação Estilo Mercado Livre */}
+        {/* Linha Secundária de Navegação com Dropdown Animado de Categorias */}
         <div className="flex items-center justify-between text-xs text-white/90 pt-2.5 mt-2 border-t border-white/15">
-          <nav className="flex items-center gap-5 overflow-x-auto py-1 scrollbar-none">
-            <Link
-              href="/catalog"
-              className="flex items-center gap-1 font-semibold hover:text-white transition-colors whitespace-nowrap"
+          <nav className="flex items-center gap-5 overflow-visible py-1">
+            {/* Botão de Categorias com Seta e Dropdown Animado estilo Mercado Livre */}
+            <div
+              ref={categoriesRef}
+              className="relative"
+              onMouseEnter={() => setIsCategoriesOpen(true)}
+              onMouseLeave={() => setIsCategoriesOpen(false)}
             >
-              <Menu className="h-3.5 w-3.5" />
-              <span>Categorias</span>
-            </Link>
+              <button
+                type="button"
+                onClick={() => setIsCategoriesOpen((prev) => !prev)}
+                className="flex items-center gap-1 font-semibold hover:text-white transition-colors cursor-pointer py-1 px-1.5 rounded hover:bg-white/10"
+                aria-expanded={isCategoriesOpen}
+              >
+                <Menu className="h-3.5 w-3.5" />
+                <span>Categorias</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isCategoriesOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {/* Menu Suspenso Animado */}
+              <div
+                className={`absolute left-0 top-full pt-1.5 z-50 w-72 transition-all duration-200 origin-top-left ${
+                  isCategoriesOpen
+                    ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+                    : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'
+                }`}
+              >
+                <div className="bg-card text-foreground rounded-lg shadow-xl border border-border p-2 space-y-1">
+                  <div className="px-3 py-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border mb-1">
+                    Departamentos Digitais
+                  </div>
+
+                  {categories.length > 0 ? (
+                    categories.map((cat) => (
+                      <Link
+                        key={cat.id}
+                        href={`/catalog?categorySlug=${cat.slug}`}
+                        onClick={() => setIsCategoriesOpen(false)}
+                        className="flex items-center justify-between p-2 rounded-md hover:bg-primary/10 hover:text-primary transition-colors text-xs group"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="p-1.5 rounded-md bg-muted/60 group-hover:bg-primary/20 transition-colors">
+                            {getCategoryIcon(cat.slug)}
+                          </div>
+                          <div>
+                            <p className="font-semibold">{cat.name}</p>
+                            {cat.description && (
+                              <p className="text-[10px] text-muted-foreground line-clamp-1">
+                                {cat.description}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-primary" />
+                      </Link>
+                    ))
+                  ) : (
+                    <div className="p-3 text-center text-xs text-muted-foreground">
+                      Carregando categorias...
+                    </div>
+                  )}
+
+                  <div className="pt-1 mt-1 border-t border-border">
+                    <Link
+                      href="/catalog"
+                      onClick={() => setIsCategoriesOpen(false)}
+                      className="flex items-center justify-center gap-1.5 p-2 rounded-md bg-muted/40 hover:bg-muted text-xs font-bold text-primary transition-colors"
+                    >
+                      <span>Ver Todo o Catálogo</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {user && (
               <Link
                 href="/my-downloads"
