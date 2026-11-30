@@ -43,9 +43,9 @@ O mercado de infoprodutos e ativos digitais demanda regras de negócio e garanti
 ## 🌐 Deploy da Aplicação / Demonstração Online do Swagger
 
 Acesse a aplicação em produção:
-👉 **[DigitalHub Live](https://digitalhub.demo.local)** *(Em desenvolvimento local / Container)*
+👉 **[DigitalHub Live](https://teste-tecnico-juntosefaz.vercel.app/)**
 
-Documentação Swagger viva da API:
+Documentação Local Swagger API:
 👉 **[Swagger UI DigitalHub](http://localhost:3333/api/docs)**
 
 ## ⚡ API Endpoints
