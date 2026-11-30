@@ -26,6 +26,7 @@
 - [🏛️ Solution Architecture](#️-solution-architecture)
 - [📁 Repository Structure](#-repository-structure)
 - [💡 Technical Decisions](#-technical-decisions)
+- [🤖 Artificial Intelligence Usage](#-artificial-intelligence-usage)
 - [🚀 How to Run the Project](#-how-to-run-the-project)
 
 ## 📝 About the Project
@@ -246,6 +247,34 @@ teste-tecnico-juntosefaz/
 | **ADR-005** | **Next.js 16 with App Router** | Adopt the latest Next.js and React 19 releases for modern streaming SSR, Server Components, and optimized rendering. |
 | **ADR-006** | **Clean Architecture & Pragmatic DDD** | Strict separation of domain, application, infrastructure, and presentation layers with framework-agnostic business rules. |
 | **ADR-007** | **Vitest & Unplugin-SWC Test Runner** | Replace Jest with Vitest + SWC to support NestJS Decorator Metadata and run Supertest suites in milliseconds. |
+
+## 🤖 Artificial Intelligence Usage
+
+In strict compliance with **Section 8 of the Technical Challenge Guidelines**, this project utilized generative AI tools as productivity accelerators while maintaining 100% human-in-the-loop oversight, architecture validation, and code review across all development stages.
+
+### 1. Tools Used
+- **Antigravity (Google DeepMind)**: Advanced agentic software engineering assistant with continuous contextual memory.
+
+### 2. Development Stages Where AI Was Applied
+1. **Planning & Architectural Scaffolding**: Monorepo structuring (`pnpm workspaces`), conceptual Clean Architecture design, and defining the **AIDC (AI Development Continuity)** pattern in `.ai/`.
+2. **Data Modeling**: Drafting the Prisma ORM relational schema (`prisma/schema.prisma`), status enum definitions, and demonstrative seed script generation.
+3. **Core Backend Modules Development**: Initial boilerplate generation for controllers, DTOs with `class-validator` decorators, decoupled domain services, and the payment adapter (`JuntosSeFazPaymentAdapter`).
+4. **Frontend Screens & UI Components**: Building responsive pages with Next.js 16 (App Router), styling with Tailwind CSS, state contexts (`AuthContext` and `CartContext`), and interactive components (Render cold-start notice modal with *backdrop blur*, categories dropdown, and PIX dynamic QR Code checkout).
+5. **Automated Testing**: Structuring unit and HTTP integration test suites using Vitest and Supertest.
+6. **Technical Documentation**: Generating structured Mermaid architecture diagrams, OpenAPI/Swagger specifications, and bilingual READMEs.
+
+### 3. Purpose of Using AI Tools
+- **Boilerplate Reduction**: Accelerating the creation of repetitive entities, DTOs, interfaces, and TypeScript type signatures.
+- **Architectural Rigor & Consistency**: Ensuring business invariants (strict domain decoupling, cent-based integer monetary precision, and protected streaming downloads) remained consistent across all modules.
+- **Fast Feedback Loop**: Quickly diagnosing and resolving compilation or type errors (e.g., wrapping `useSearchParams` in `<Suspense>` boundaries for Next.js static prerendering).
+
+### 4. How Generated Code Was Reviewed, Validated, and Tested by the Candidate
+- **Line-by-Line Code Inspection**: Every generated or modified file was rigorously scrutinized to enforce SOLID principles, Clean Architecture rules, and security safeguards (no hardcoded keys, sanitized inputs, and parameterized queries).
+- **Compilation & Strict Typechecking**: Continuous static type verification (`tsc --noEmit`) across both the NestJS backend and Next.js 16 frontend with React 19.
+- **Automated Test Execution**: All unit and integration test suites were executed and verified against real system endpoints.
+- **Manual End-to-End Validation**: Hands-on browser testing covering user flows: account registration with name, JWT authentication, search and category filtering, duplicate item prevention in cart, simulated checkout (PIX, Boleto, and Card), and authenticated streaming downloads.
+
+> For chronological phase-by-phase details, please refer to the complete log in **[docs/AI_USAGE.md](docs/AI_USAGE.md)**.
 
 ## 🚀 How to Run the Project
 

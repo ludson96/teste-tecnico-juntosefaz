@@ -26,6 +26,7 @@ O **DigitalHub** é uma plataforma Full Stack completa, moderna e escalável de 
 - [🏛️ Arquitetura da Solução](#️-arquitetura-da-solução)
 - [📁 Estrutura do Repositório](#-estrutura-do-repositório)
 - [💡 Decisões Técnicas](#-decisões-técnicas)
+- [🤖 Utilização de Inteligência Artificial](#-utilização-de-inteligência-artificial)
 - [🚀 Como Executar o Projeto](#-como-executar-o-projeto)
 
 ## 📝 Sobre o Projeto
@@ -246,6 +247,34 @@ teste-tecnico-juntosefaz/
 | **ADR-005** | **Frontend em Next.js 16 com App Router** | Adoção da versão mais recente do Next.js e React 19 para usufruir de streaming SSR, Server Components eficientes e compilação ágil. |
 | **ADR-006** | **Clean Architecture & DDD Pragmático** | Separação das camadas de domínio, aplicação, infraestrutura e apresentação com domínio agnóstico a frameworks e banco de dados. |
 | **ADR-007** | **Testes com Vitest e Unplugin-SWC** | Substituição do Jest pelo Vitest combinado ao SWC para suportar metadados de decoradores do NestJS e executar suítes de integração com Supertest em milissegundos. |
+
+## 🤖 Utilização de Inteligência Artificial
+
+Em estrita conformidade com a **Seção 8 do Edital do Desafio Técnico**, este projeto adotou ferramentas de inteligência artificial generativa como suporte acelerador de produtividade, mantendo controle, revisão de arquitetura e validação humana contínua em 100% das etapas.
+
+### 1. Ferramentas Utilizadas
+- **Antigravity (Google DeepMind)**: Assistente avançado de engenharia de software baseado em agentes de contexto contínuo.
+
+### 2. Em Quais Etapas Foi Utilizada
+1. **Planejamento & Estruturação Arquitetural**: Definição da divisão do monorepo (`pnpm workspaces`), elaboração dos diagramas conceituais da Clean Architecture e especificação do protocolo **AIDC (AI Development Continuity)** versionado em `.ai/`.
+2. **Modelagem de Dados**: Esboço do schema relacional do Prisma ORM (`prisma/schema.prisma`), mapeamento dos enums de status e geração de seeds demonstrativas.
+3. **Desenvolvimento de Módulos Core do Backend**: Geração inicial de boilerplate de controllers, DTOs com validações `class-validator`, serviços de domínio desacoplados e implementação do adapter de pagamento (`JuntosSeFazPaymentAdapter`).
+4. **Construção de Telas e Componentes do Frontend**: Implementação de telas com Next.js 16 (App Router), estilização com Tailwind CSS, estruturação dos contextos reativos (`AuthContext` e `CartContext`) e componentes de feedback visual (modal de aviso do Render com *backdrop blur*, dropdown de categorias e checkout com QR Code PIX).
+5. **Criação de Testes Automatizados**: Estruturação de suítes de testes unitários e de integração HTTP usando Vitest e Supertest.
+6. **Documentação Técnica**: Geração estruturada de diagramas Mermaid, documentação Swagger/OpenAPI e READMEs bilíngues.
+
+### 3. Finalidade da Utilização
+- **Eliminação de Código Boilerplate**: Acelerar a criação de entidades, DTOs, interfaces e tipagens TypeScript repetitivas.
+- **Rigor Arquitetural e Consistência**: Garantir que as regras de negócio (isolamento de domínio, precisão financeira em centavos e proteção contra download indevido) fossem mantidas consistentemente em todos os módulos.
+- **Produtividade no Ciclo de Feedback**: Automação na detecção de incompatibilidades de tipos e correção ágil de problemas em compilações (ex: adaptação de `useSearchParams` para fronteira de `<Suspense>` no Next.js).
+
+### 4. Como o Código Foi Revisado, Validado e Testado pelo Candidato
+- **Inspeção de Código Linha a Linha**: Todo arquivo gerado ou modificado passou por análise crítica para garantir aderência aos princípios SOLID, Clean Architecture e regras de segurança (ausência de chaves de API fixas, validação de inputs e higienização).
+- **Validação de Compilação e Tipagem Estrita**: Execução contínua de checagem de tipos estáticos (`tsc --noEmit`) tanto no backend NestJS quanto no frontend Next.js 16 com React 19.
+- **Execução Real de Testes Automatizados**: Suítes de testes unitários e testes de integração de API foram executados e validados contra os endpoints reais do sistema.
+- **Testes Manuais de Ponta a Ponta**: Validação interativa dos fluxos de navegação no navegador: registro de conta com nome, login com JWT, catálogo com busca e filtros, adição ao carrinho com trava de unicidade, checkout simulado (PIX, Boleto e Cartão) e download autenticado de arquivos via streaming.
+
+> Para detalhes cronológicos por fase e commit, consulte o documento completo em **[docs/AI_USAGE.md](docs/AI_USAGE.md)**.
 
 ## 🚀 Como Executar o Projeto
 
