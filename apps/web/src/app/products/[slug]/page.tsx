@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ShoppingCart, Check, ShieldCheck, Download, Zap } from 'lucide-react';
+import { ArrowLeft, ShoppingCart, Check, ShieldCheck, Download, Zap, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/utils';
@@ -17,13 +17,16 @@ export default function ProductDetailPage() {
   const slug = params?.slug as string;
   const router = useRouter();
   const { user } = useAuth();
-  const { addItem } = useCart();
+  const { addItem, removeItem, isProductPurchased, isInCart } = useCart();
 
   const [product, setProduct] = useState<ProductItem | null>(null);
   const [loading, setLoading] = useState(true);
-  const [adding, setAdding] = useState(false);
-  const [added, setAdded] = useState(false);
+  const [actionLoading, setActionLoading] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const purchased = product ? isProductPurchased(product.id) : false;
+  const inCart = product ? isInCart(product.id) : false;
 
   useEffect(() => {
     if (!slug) return;
@@ -34,7 +37,7 @@ export default function ProductDetailPage() {
       .finally(() => setLoading(false));
   }, [slug]);
 
-  const handleBuy = async () => {
+  const handleCartClick = async () => {
     if (!product) return;
     if (!user) {
       router.push(`/login?redirect=/products/${product.slug}`);
@@ -42,17 +45,17 @@ export default function ProductDetailPage() {
     }
 
     try {
-      setAdding(true);
+      setActionLoading(true);
       setErrorMsg(null);
-      await addItem(product.id);
-      setAdded(true);
-      setTimeout(() => {
-        router.push('/cart');
-      }, 500);
+      if (inCart) {
+        await removeItem(product.id);
+      } else {
+        await addItem(product.id);
+      }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Erro ao adicionar item');
+      setErrorMsg(err.message || 'Erro ao atualizar carrinho');
     } finally {
-      setAdding(false);
+      setActionLoading(false);
     }
   };
 
@@ -155,22 +158,49 @@ export default function ProductDetailPage() {
 
           {/* Botão de Ação */}
           <div className="pt-2">
-            <Button
-              size="lg"
-              className="w-full gap-2 text-base font-semibold shadow-md"
-              onClick={handleBuy}
-              disabled={adding}
-            >
-              {added ? (
-                <>
-                  <Check className="h-5 w-5 text-green-500" /> No Carrinho!
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="h-5 w-5" /> Comprar Agora
-                </>
-              )}
-            </Button>
+            {purchased ? (
+              <div className="space-y-3">
+                <Button
+                  size="lg"
+                  className="w-full gap-2 text-base font-semibold shadow-md cursor-not-allowed opacity-80"
+                  disabled
+                  variant="secondary"
+                >
+                  <Check className="h-5 w-5 text-green-600" /> Produto Já Adquirido
+                </Button>
+                <Link href="/my-downloads" className="block">
+                  <Button variant="outline" size="lg" className="w-full gap-2 border-primary/40 text-primary hover:bg-primary/5">
+                    <Download className="h-4 w-4" /> Ir para Meus Downloads
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <Button
+                size="lg"
+                className="w-full gap-2 text-base font-semibold shadow-md transition-colors"
+                onClick={handleCartClick}
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                disabled={actionLoading}
+                variant={inCart ? (isHovered ? "destructive" : "secondary") : "default"}
+              >
+                {inCart ? (
+                  isHovered ? (
+                    <>
+                      <Trash2 className="h-5 w-5" /> Remover do carrinho
+                    </>
+                  ) : (
+                    <>
+                      <Check className="h-5 w-5 text-green-500" /> Adicionado
+                    </>
+                  )
+                ) : (
+                  <>
+                    <ShoppingCart className="h-5 w-5" /> Adicionar ao Carrinho
+                  </>
+                )}
+              </Button>
+            )}
           </div>
         </div>
       </div>

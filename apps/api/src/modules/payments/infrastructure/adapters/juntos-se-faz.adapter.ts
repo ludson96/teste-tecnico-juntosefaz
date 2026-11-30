@@ -54,10 +54,10 @@ export class JuntosSeFazPaymentAdapter implements PaymentGateway {
   async getPayment(externalId: string): Promise<GatewayPaymentResult> {
     this.logger.log(`Consultando status da transação externa: ${externalId}`);
 
-    // Mapeamento externo -> status interno
+    // Mapeamento externo -> status interno (mantém PENDING para aguardar a simulação do webhook)
     return {
       externalId,
-      status: PaymentStatus.APPROVED, // Simula retorno positivo de consulta do gateway
+      status: PaymentStatus.PENDING,
       amount: 4990,
     };
   }

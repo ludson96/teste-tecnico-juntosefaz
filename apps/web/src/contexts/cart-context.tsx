@@ -19,10 +19,21 @@ export interface CartData {
   totalAmount: number;
 }
 
+interface DownloadableProduct {
+  productId: string;
+  productName: string;
+  fileKey: string;
+  grantedAt: string;
+}
+
 interface CartContextType {
   cart: CartData | null;
   loading: boolean;
+  purchasedProductIds: string[];
   refreshCart: () => Promise<void>;
+  refreshPurchasedProducts: () => Promise<void>;
+  isProductPurchased: (productId: string) => boolean;
+  isInCart: (productId: string) => boolean;
   addItem: (productId: string) => Promise<void>;
   removeItem: (productId: string) => Promise<void>;
   clearCart: () => Promise<void>;
@@ -34,7 +45,23 @@ const CartContext = createContext<CartContextType>({} as CartContextType);
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
   const [cart, setCart] = useState<CartData | null>(null);
+  const [purchasedProductIds, setPurchasedProductIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const refreshPurchasedProducts = async () => {
+    if (!user) {
+      setPurchasedProductIds([]);
+      return;
+    }
+    try {
+      const data = await apiFetch<DownloadableProduct[]>('/downloads/my-products');
+      if (Array.isArray(data)) {
+        setPurchasedProductIds(data.map((item) => item.productId));
+      }
+    } catch {
+      // Ignora erro se não autenticado ou falhar consulta
+    }
+  };
 
   const refreshCart = async () => {
     if (!user) {
@@ -55,10 +82,20 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     if (user) {
       refreshCart();
+      refreshPurchasedProducts();
     } else {
       setCart(null);
+      setPurchasedProductIds([]);
     }
   }, [user]);
+
+  const isProductPurchased = (productId: string) => {
+    return purchasedProductIds.includes(productId);
+  };
+
+  const isInCart = (productId: string) => {
+    return !!cart?.items?.some((item) => item.productId === productId);
+  };
 
   const addItem = async (productId: string) => {
     await apiFetch('/cart/items', {
@@ -89,7 +126,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         cart,
         loading,
+        purchasedProductIds,
         refreshCart,
+        refreshPurchasedProducts,
+        isProductPurchased,
+        isInCart,
         addItem,
         removeItem,
         clearCart,

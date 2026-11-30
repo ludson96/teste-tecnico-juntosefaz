@@ -14,6 +14,10 @@ import {
   Check,
   ArrowRight,
   ShieldAlert,
+  Smartphone,
+  FileText,
+  AlertCircle,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
@@ -56,6 +60,15 @@ export default function CheckoutPage() {
   const [paying, setPaying] = useState(false);
   const [copied, setCopied] = useState(false);
   const [currentStatus, setCurrentStatus] = useState<string>('PENDING');
+
+  // Estados para simulação de pagamento
+  const [simulating, setSimulating] = useState(false);
+  const [cardData, setCardData] = useState({
+    number: '4532 •••• •••• 8821',
+    holder: 'CLIENTE TESTE',
+    expiry: '12/28',
+    cvv: '888',
+  });
 
   // 1. Carrega dados do pedido
   useEffect(() => {
@@ -112,10 +125,14 @@ export default function CheckoutPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Simular aprovação instantânea pelo webhook em ambiente de testes/demonstração
-  const handleSimulateWebhookApproval = async () => {
+  // 4. Simulação de pagamento pelo usuário (com delay realista e chamada ao webhook)
+  const handleConfirmSimulatedPayment = async () => {
     if (!instruction?.externalId) return;
     try {
+      setSimulating(true);
+      // Simula o tempo de processamento bancário (1.5 segundos)
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
       await apiFetch('/payments/webhook', {
         method: 'POST',
         body: JSON.stringify({
@@ -125,7 +142,9 @@ export default function CheckoutPage() {
       });
       setCurrentStatus('PAID');
     } catch (err: any) {
-      alert('Erro ao simular aprovação: ' + err.message);
+      alert('Erro ao confirmar pagamento simulado: ' + err.message);
+    } finally {
+      setSimulating(false);
     }
   };
 
@@ -205,7 +224,7 @@ export default function CheckoutPage() {
         {/* Escolha do Método */}
         <div className="md:col-span-2 space-y-6">
           <Card className="p-6">
-            <CardTitle className="text-lg mb-4">Selecione a Forma de Pagamento</CardTitle>
+            <CardTitle className="text-lg mb-4">1. Selecione a Forma de Pagamento</CardTitle>
             <div className="grid grid-cols-3 gap-3">
               <button
                 type="button"
@@ -255,7 +274,7 @@ export default function CheckoutPage() {
               >
                 <Barcode className="h-6 w-6 mb-2" />
                 <span className="text-xs font-bold">Boleto</span>
-                <span className="text-[10px] text-muted-foreground mt-0.5">1-2 dias</span>
+                <span className="text-[10px] text-muted-foreground mt-0.5">Bancário</span>
               </button>
             </div>
           </Card>
@@ -263,20 +282,21 @@ export default function CheckoutPage() {
           {/* Área de Ação / Instrução Gerada */}
           {!instruction ? (
             <Card className="p-6 text-center">
-              <p className="text-sm text-muted-foreground mb-4">
-                Clique abaixo para gerar o pagamento via <strong>{selectedMethod}</strong> no gateway Juntos Se Faz.
+              <h3 className="text-base font-semibold mb-2">2. Iniciar Simulação de Compra</h3>
+              <p className="text-sm text-muted-foreground mb-5">
+                Clique abaixo para gerar as instruções de pagamento via <strong>{selectedMethod}</strong> no gateway.
               </p>
               <Button size="lg" onClick={handleInitiatePayment} disabled={paying} className="gap-2">
-                {paying ? 'Comunicando com Gateway...' : `Pagar com ${selectedMethod}`}
+                {paying ? 'Iniciando Simulação...' : `Iniciar Simulação com ${selectedMethod}`}
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Card>
           ) : (
-            <Card className="p-6 border-primary/40 space-y-4">
+            <Card className="p-6 border-primary/40 space-y-5">
               <div className="flex items-center justify-between border-b pb-3">
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-amber-500 animate-spin" />
-                  <span className="text-sm font-semibold">Aguardando Confirmação do Gateway</span>
+                  <span className="text-sm font-semibold">Aguardando Pagamento do Cliente</span>
                 </div>
                 <Badge variant="outline">{instruction.paymentMethod}</Badge>
               </div>
@@ -312,42 +332,101 @@ export default function CheckoutPage() {
               )}
 
               {selectedMethod === 'BOLETO' && instruction.barcodeBoleto && (
-                <div className="space-y-3">
-                  <label className="text-xs font-semibold text-muted-foreground">Linha Digitável do Boleto:</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      readOnly
-                      value={instruction.barcodeBoleto}
-                      className="text-xs p-2.5 rounded-lg border bg-muted flex-1 font-mono"
-                    />
-                    <Button size="sm" onClick={() => handleCopy(instruction.barcodeBoleto!)}>
-                      Copiar
-                    </Button>
+                <div className="space-y-4">
+                  <div className="p-4 bg-muted/30 rounded-xl border space-y-2">
+                    <div className="flex items-center gap-2 text-sm font-semibold">
+                      <FileText className="h-4 w-4 text-primary" />
+                      <span>Boleto Bancário Digital</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Vencimento: em 3 dias úteis · Valor: {formatCurrency(order.totalAmount)}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-muted-foreground">Linha Digitável do Boleto:</label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        readOnly
+                        value={instruction.barcodeBoleto}
+                        className="text-xs p-2.5 rounded-lg border bg-muted flex-1 font-mono"
+                      />
+                      <Button size="sm" onClick={() => handleCopy(instruction.barcodeBoleto!)} className="gap-1.5 shrink-0">
+                        {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                        {copied ? 'Copiado' : 'Copiar'}
+                      </Button>
+                    </div>
                   </div>
                 </div>
               )}
 
               {selectedMethod === 'CREDIT_CARD' && (
-                <div className="p-4 bg-muted/40 rounded-xl text-center space-y-2">
-                  <p className="text-sm font-medium">Transação de Teste em Processamento no Gateway</p>
-                  <p className="text-xs text-muted-foreground">ID Externo: {instruction.externalId}</p>
+                <div className="space-y-3">
+                  <div className="p-4 bg-muted/40 rounded-xl border space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-muted-foreground">Cartão de Crédito Simulado</span>
+                      <CreditCard className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-2 text-xs">
+                      <div>
+                        <span className="text-muted-foreground">Número: </span>
+                        <span className="font-mono font-semibold">{cardData.number}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <div>
+                          <span className="text-muted-foreground">Titular: </span>
+                          <span className="font-semibold">{cardData.holder}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">Validade: </span>
+                          <span className="font-semibold">{cardData.expiry}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
 
-              {/* Botão de Demonstração / Sandbox do Desafio Técnico */}
-              <div className="pt-4 border-t flex flex-col items-center">
+              {/* Botão de Simulação de Pagamento Interativo */}
+              <div className="pt-4 border-t space-y-3">
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-700 dark:text-amber-400">
+                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>
+                    <strong>Ambiente de Simulação:</strong> Para simular a experiência de compra real como cliente, clique no botão abaixo para processar o pagamento do pedido.
+                  </span>
+                </div>
+
                 <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleSimulateWebhookApproval}
-                  className="text-xs text-primary border-primary/30 hover:bg-primary/5"
+                  size="lg"
+                  onClick={handleConfirmSimulatedPayment}
+                  disabled={simulating}
+                  className="w-full gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-6 shadow-md transition-all"
                 >
-                  ⚡ Simular Confirmação Imediata (Sandbox / Teste)
+                  {simulating ? (
+                    <>
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span>Processando Pagamento no Gateway...</span>
+                    </>
+                  ) : selectedMethod === 'PIX' ? (
+                    <>
+                      <Smartphone className="h-5 w-5" />
+                      <span>Simular Pagamento no App do Banco (PIX)</span>
+                    </>
+                  ) : selectedMethod === 'CREDIT_CARD' ? (
+                    <>
+                      <CreditCard className="h-5 w-5" />
+                      <span>Pagar Agora {formatCurrency(order.totalAmount)} (Simulação Cartão)</span>
+                    </>
+                  ) : (
+                    <>
+                      <Barcode className="h-5 w-5" />
+                      <span>Simular Pagamento do Boleto Bancário</span>
+                    </>
+                  )}
                 </Button>
-                <span className="text-[10px] text-muted-foreground mt-1">
-                  Dispara a notificação de aprovação simulada pelo webhook
-                </span>
+                <p className="text-center text-[11px] text-muted-foreground">
+                  Ao clicar, o gateway processa a transação e libera o acesso aos arquivos instantaneamente.
+                </p>
               </div>
             </Card>
           )}

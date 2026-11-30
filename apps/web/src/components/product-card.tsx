@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ShoppingCart, Check, Eye } from 'lucide-react';
+import { ShoppingCart, Check, Eye, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -26,13 +26,16 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { addItem } = useCart();
+  const { addItem, removeItem, isProductPurchased, isInCart } = useCart();
   const { user } = useAuth();
-  const [adding, setAdding] = useState(false);
-  const [added, setAdded] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleAddToCart = async (e: React.MouseEvent) => {
+  const purchased = isProductPurchased(product.id);
+  const inCart = isInCart(product.id);
+
+  const handleCartClick = async (e: React.MouseEvent) => {
     e.preventDefault();
     if (!user) {
       window.location.href = '/login?redirect=' + encodeURIComponent(`/products/${product.slug}`);
@@ -40,16 +43,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
 
     try {
-      setAdding(true);
+      setLoading(true);
       setErrorMsg(null);
-      await addItem(product.id);
-      setAdded(true);
-      setTimeout(() => setAdded(false), 2000);
+      if (inCart) {
+        await removeItem(product.id);
+      } else {
+        await addItem(product.id);
+      }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Erro ao adicionar item');
+      setErrorMsg(err.message || 'Erro ao atualizar carrinho');
       setTimeout(() => setErrorMsg(null), 3000);
     } finally {
-      setAdding(false);
+      setLoading(false);
     }
   };
 
@@ -99,17 +104,30 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </Link>
         <Button
           size="sm"
-          className="flex-1 gap-1.5 text-xs"
-          onClick={handleAddToCart}
-          disabled={adding}
+          className="flex-1 gap-1.5 text-xs transition-colors"
+          onClick={handleCartClick}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          disabled={loading || purchased}
+          variant={purchased ? "secondary" : inCart ? (isHovered ? "destructive" : "secondary") : "default"}
         >
-          {added ? (
+          {purchased ? (
             <>
-              <Check className="h-3.5 w-3.5 text-green-500" /> Adicionado
+              <Check className="h-3.5 w-3.5 text-muted-foreground" /> Já Comprado
             </>
+          ) : inCart ? (
+            isHovered ? (
+              <>
+                <Trash2 className="h-3.5 w-3.5" /> Remover do carrinho
+              </>
+            ) : (
+              <>
+                <Check className="h-3.5 w-3.5 text-green-500" /> Adicionado
+              </>
+            )
           ) : (
             <>
-              <ShoppingCart className="h-3.5 w-3.5" /> Comprar
+              <ShoppingCart className="h-3.5 w-3.5" /> Adicionar ao Carrinho
             </>
           )}
         </Button>
