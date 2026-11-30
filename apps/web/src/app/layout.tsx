@@ -9,6 +9,11 @@ import { RenderNoticeModal } from '@/components/render-notice-modal';
 export const metadata: Metadata = {
   title: 'DigitalHub — E-commerce de Produtos Digitais',
   description: 'Adquira e acesse e-books, cursos, templates e recursos digitais com entrega imediata.',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
 };
 
 export default function RootLayout({
