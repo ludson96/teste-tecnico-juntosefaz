@@ -43,9 +43,9 @@ The digital goods and infoproducts ecosystem requires unique business logic and 
 ## 🌐 Live Deployment / Online Swagger Demonstration
 
 Access the application in production:
-👉 **[DigitalHub Live](https://digitalhub.demo.local)** *(Local development / Docker container)*
+👉 **[DigitalHub Live](https://teste-tecnico-juntosefaz.vercel.app/)**
 
-Interactive OpenAPI Swagger Documentation:
+Local Swagger API Documentation:
 👉 **[Swagger UI DigitalHub](http://localhost:3333/api/docs)**
 
 ## ⚡ API Endpoints
