@@ -4,6 +4,7 @@ import { AuthProvider } from '@/contexts/auth-context';
 import { CartProvider } from '@/contexts/cart-context';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
+import { RenderNoticeModal } from '@/components/render-notice-modal';
 
 export const metadata: Metadata = {
   title: 'DigitalHub — E-commerce de Produtos Digitais',
@@ -20,6 +21,7 @@ export default function RootLayout({
       <body className="font-sans min-h-screen flex flex-col">
         <AuthProvider>
           <CartProvider>
+            <RenderNoticeModal />
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
