@@ -1,14 +1,14 @@
 'use client';
 
-import React, { useEffect, useState, useTransition } from 'react';
+import React, { Suspense, useEffect, useState, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Search, PackageOpen, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Search, PackageOpen } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ProductCard, ProductItem } from '@/components/product-card';
 import { CategoryFilter, Category } from '@/components/category-filter';
 import { apiFetch } from '@/lib/api';
 
-export default function CatalogPage() {
+function CatalogContent() {
   const searchParams = useSearchParams();
   const initialSearch = searchParams?.get('search') || '';
   const initialCategory = searchParams?.get('categorySlug') || '';
@@ -126,5 +126,30 @@ export default function CatalogPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function CatalogPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-[#f5f5f5] dark:bg-background min-h-screen py-6">
+          <div className="container mx-auto px-4 max-w-7xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="rounded-lg border bg-card p-4 space-y-3 animate-pulse">
+                  <div className="aspect-[4/3] bg-muted rounded-md" />
+                  <div className="h-4 bg-muted rounded w-3/4" />
+                  <div className="h-6 bg-muted rounded w-1/3" />
+                  <div className="h-8 bg-muted rounded mt-2" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      }
+    >
+      <CatalogContent />
+    </Suspense>
   );
 }
