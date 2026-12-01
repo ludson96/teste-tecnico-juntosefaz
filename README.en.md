@@ -39,7 +39,16 @@ The digital goods and infoproducts ecosystem requires unique business logic and 
 
 ## 🖼️ Preview
 
-<img src="./images/projeto.gif" alt="App Demonstration" />
+### Web Version
+
+
+<img src="images/preview-web.gif" alt="Web App Demonstration" />
+
+### Mobile Version
+
+> Mobile version repository: [App DigitalHub](https://github.com/ludson96/app-digitalhub)
+
+<img src="images/preview-mobile.gif" alt="Mobile App Demonstration" width="300"/>
 
 ## 🌐 Live Deployment / Online Swagger Demonstration
 

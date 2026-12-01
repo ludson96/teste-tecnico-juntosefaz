@@ -39,7 +39,16 @@ O mercado de infoprodutos e ativos digitais demanda regras de negócio e garanti
 
 ## 🖼️ Preview
 
-<img src="./images/projeto.gif" alt="Demonstração do App" />
+### Versão Web
+
+
+<img src="images/preview-web.gif" alt="Demonstração do App Web" />
+
+### Versão Mobile
+
+> Repositório da versão Mobile: [App DigitalHub](https://github.com/ludson96/app-digitalhub)
+
+<img src="images/preview-mobile.gif" alt="Demonstração do App Mobile" width="300"/>
 
 ## 🌐 Deploy da Aplicação / Demonstração Online do Swagger
 
